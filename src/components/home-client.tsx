@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -37,6 +37,25 @@ export function HomeClient() {
   const [droppedFile, setDroppedFile] = useState<{ name: string; size: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onSlash = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditing =
+        target?.tagName === "INPUT" ||
+        target?.tagName === "TEXTAREA" ||
+        target?.tagName === "SELECT" ||
+        target?.isContentEditable;
+      if (isEditing) return;
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onSlash);
+    return () => window.removeEventListener("keydown", onSlash);
+  }, []);
 
   const { recentSlugs, favoriteSlugs, hydrated, toggleFavorite, isFavorite, clearRecent } =
     useToolPreferences();
@@ -114,6 +133,7 @@ export function HomeClient() {
             <div className="relative">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
               <input
+                ref={searchInputRef}
                 type="search"
                 value={query}
                 onChange={(e) => {
@@ -122,8 +142,13 @@ export function HomeClient() {
                 }}
                 aria-label="Search all tools"
                 placeholder="Search, e.g. compress pdf, resize photo, or json"
-                className="h-12 w-full rounded-xl border border-zinc-200 bg-white pl-11 pr-11 text-base text-zinc-900 shadow-sm transition-colors placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-teal-400"
+                className="h-12 w-full rounded-xl border border-zinc-200 bg-white pl-11 pr-14 text-base text-zinc-900 shadow-sm transition-colors placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-teal-400"
               />
+              {!query && (
+                <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800">
+                  /
+                </kbd>
+              )}
               {query && (
                 <button
                   type="button"
@@ -393,7 +418,9 @@ export function HomeClient() {
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[
                     "pdf-signature-inspector",
+                    "bulk-pdf-signature-checker",
                     "pdf-sign",
+                    "pdf-page-organizer",
                     "id-masker",
                     "exam-photo-resizer",
                     "pdf-compress",
@@ -423,10 +450,12 @@ export function HomeClient() {
                 </h3>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[
+                    "income-tax-regime-calculator",
                     "gst-vat-calculator",
                     "loan-emi-calculator",
                     "sip-calculator",
                     "invoice-generator",
+                    "quotation-generator",
                     "overtime-salary-calculator",
                     "cbm-calculator",
                     "discount-calculator",

@@ -72,6 +72,10 @@ import {
   Tag,
   Briefcase,
   Package,
+  Layers,
+  CheckSquare,
+  FileCheck,
+  Scale,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -147,6 +151,10 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   Tag,
   Briefcase,
   Package,
+  Layers,
+  CheckSquare,
+  FileCheck,
+  Scale,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

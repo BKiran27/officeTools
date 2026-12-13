@@ -23,12 +23,14 @@ import {
 import { SITE_CONFIG } from "@/lib/site";
 import { useTheme } from "@/components/providers/theme-provider";
 import { CommandPalette } from "@/components/command-palette";
+import { ShortcutsModal } from "@/components/shortcuts-modal";
 import { ToolIcon } from "@/components/tool-icon";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<CategoryId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
@@ -106,7 +108,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Category Mega-Menu Bar */}
-          <nav aria-label="Tool categories" className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label="Tool categories" className="hidden items-center gap-0.5 lg:flex">
             {CATEGORIES.map((cat) => {
               const isOpen = openMenu === cat.id;
               return (
@@ -114,7 +116,7 @@ export function Navbar() {
                   <Link
                     href={`/category/${cat.id}`}
                     onClick={() => setOpenMenu(null)}
-                    className="rounded-l-lg px-2 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+                    className="rounded-l-lg px-1.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
                   >
                     {cat.shortName}
                   </Link>
@@ -124,18 +126,18 @@ export function Navbar() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenMenu(isOpen ? null : cat.id)}
                     className={cn(
-                      "rounded-r-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 cursor-pointer",
+                      "rounded-r-lg p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 cursor-pointer",
                       isOpen && "bg-zinc-100 text-teal-700 dark:bg-zinc-800 dark:text-teal-400"
                     )}
                   >
-                    <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", isOpen && "rotate-180")} />
+                    <ChevronDown className={cn("h-3 w-3 transition-transform", isOpen && "rotate-180")} />
                   </button>
                 </div>
               );
             })}
             <Link
               href="/guides"
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              className="rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
             >
               Guides
             </Link>
@@ -183,6 +185,16 @@ export function Navbar() {
               <span className="hidden md:inline capitalize">{theme}</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => setShortcutsOpen(true)}
+              aria-label="Keyboard shortcuts (?)"
+              title="Keyboard shortcuts (?)"
+              className="hidden h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white font-mono text-xs font-semibold text-zinc-600 transition-colors hover:bg-zinc-100 sm:flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+            >
+              ?
+            </button>
+
             <a
               href={SITE_CONFIG.githubUrl}
               target="_blank"
@@ -197,7 +209,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 xl:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 lg:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -206,7 +218,7 @@ export function Navbar() {
 
         {/* Desktop Grouped Mega-Menu Dropdown */}
         {openMenu && activeCategory && (
-          <div className="hidden border-t border-zinc-200 bg-white shadow-xl xl:block dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="hidden border-t border-zinc-200 bg-white shadow-xl lg:block dark:border-zinc-800 dark:bg-zinc-950">
             <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
               <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
                 <div className="flex items-center gap-2.5">
@@ -261,7 +273,7 @@ export function Navbar() {
 
         {/* Mobile / Tablet Drawer */}
         {mobileOpen && (
-          <div className="border-t border-zinc-200 bg-white px-4 py-4 xl:hidden dark:border-zinc-800 dark:bg-zinc-950">
+          <div className="border-t border-zinc-200 bg-white px-4 py-4 lg:hidden dark:border-zinc-800 dark:bg-zinc-950">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {CATEGORIES.map((cat) => (
                 <Link
@@ -294,6 +306,7 @@ export function Navbar() {
       </header>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      <ShortcutsModal open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
     </>
   );
 }
