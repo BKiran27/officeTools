@@ -76,6 +76,12 @@ import {
   CheckSquare,
   FileCheck,
   Scale,
+  Key,
+  CalendarClock,
+  Eraser,
+  Grid2X2,
+  Combine,
+  Tags,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -155,6 +161,12 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   CheckSquare,
   FileCheck,
   Scale,
+  Key,
+  CalendarClock,
+  Eraser,
+  Grid2X2,
+  Combine,
+  Tags,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

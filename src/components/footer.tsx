@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { CATEGORIES } from "@/lib/tools-registry";
 import { SITE_CONFIG } from "@/lib/site";
+import { StorageSettingsButton } from "@/components/storage-settings-button";
 
 export function Footer() {
   return (
@@ -53,10 +54,26 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link
+                  href="/about"
+                  className="text-zinc-600 transition-colors hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/guides"
                   className="text-zinc-600 transition-colors hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
                 >
                   Guides
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/how-we-build-tools"
+                  className="text-zinc-600 transition-colors hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
+                >
+                  How we build tools
                 </Link>
               </li>
               <li>
@@ -82,6 +99,9 @@ export function Footer() {
                 >
                   Contact &amp; Feedback
                 </Link>
+              </li>
+              <li>
+                <StorageSettingsButton />
               </li>
               <li>
                 <Link
