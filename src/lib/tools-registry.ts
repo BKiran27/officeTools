@@ -1,0 +1,1060 @@
+export type CategoryId =
+  | "documents"
+  | "images"
+  | "audio-video"
+  | "text-writing"
+  | "developer"
+  | "calculators-converters"
+  | "data-spreadsheets"
+  | "generators";
+
+export interface CategoryMeta {
+  id: CategoryId;
+  name: string;
+  shortName: string;
+  description: string;
+  icon: string;
+  accentClass: string;
+  iconBoxClass: string;
+}
+
+export interface ToolMeta {
+  slug: string;
+  name: string;
+  description: string;
+  category: CategoryId;
+  subcategory: string;
+  icon: string;
+  keywords: string[];
+  howItWorks: string[];
+  shortcuts?: { keys: string; label: string }[];
+  related: string[];
+  acceptExtensions?: string[];
+  heavyLib?: boolean;
+  popular?: boolean;
+}
+
+export const CATEGORIES: CategoryMeta[] = [
+  {
+    id: "documents",
+    name: "Documents",
+    shortName: "PDF & Docs",
+    description: "Merge, split, rotate, compress, and convert PDFs and Markdown locally.",
+    icon: "FileText",
+    accentClass: "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 border-rose-200/70 dark:border-rose-800/60",
+    iconBoxClass: "bg-rose-50 text-rose-600 border-rose-200/80 dark:bg-rose-950/50 dark:text-rose-400 dark:border-rose-800/60",
+  },
+  {
+    id: "images",
+    name: "Images",
+    shortName: "Images",
+    description: "Compress, resize, crop, watermark, filter, and strip EXIF metadata.",
+    icon: "Image",
+    accentClass: "text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border-sky-200/70 dark:border-sky-800/60",
+    iconBoxClass: "bg-sky-50 text-sky-600 border-sky-200/80 dark:bg-sky-950/50 dark:text-sky-400 dark:border-sky-800/60",
+  },
+  {
+    id: "audio-video",
+    name: "Audio & Video",
+    shortName: "Audio & Video",
+    description: "Trim audio, convert audio to WAV, and extract crisp frames from video.",
+    icon: "Film",
+    accentClass: "text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-950/50 border-fuchsia-200/70 dark:border-fuchsia-800/60",
+    iconBoxClass: "bg-fuchsia-50 text-fuchsia-600 border-fuchsia-200/80 dark:bg-fuchsia-950/50 dark:text-fuchsia-400 dark:border-fuchsia-800/60",
+  },
+  {
+    id: "text-writing",
+    name: "Text & Writing",
+    shortName: "Text",
+    description: "Word counts, case transforms, diff checker, extractors, and regex replace.",
+    icon: "Type",
+    accentClass: "text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/50 border-purple-200/70 dark:border-purple-800/60",
+    iconBoxClass: "bg-purple-50 text-purple-600 border-purple-200/80 dark:bg-purple-950/50 dark:text-purple-400 dark:border-purple-800/60",
+  },
+  {
+    id: "developer",
+    name: "Developer",
+    shortName: "Developer",
+    description: "Format JSON, encode Base64/URLs/HTML, timestamps, hashes, and SEO tags.",
+    icon: "Code2",
+    accentClass: "text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/50 border-indigo-200/70 dark:border-indigo-800/60",
+    iconBoxClass: "bg-indigo-50 text-indigo-600 border-indigo-200/80 dark:bg-indigo-950/50 dark:text-indigo-400 dark:border-indigo-800/60",
+  },
+  {
+    id: "calculators-converters",
+    name: "Calculators & Converters",
+    shortName: "Calculators",
+    description: "Units, percentages, EMI, SIP compound returns, GST/VAT, age, and bill split.",
+    icon: "Calculator",
+    accentClass: "text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/50 border-cyan-200/70 dark:border-cyan-800/60",
+    iconBoxClass: "bg-cyan-50 text-cyan-600 border-cyan-200/80 dark:bg-cyan-950/50 dark:text-cyan-400 dark:border-cyan-800/60",
+  },
+  {
+    id: "data-spreadsheets",
+    name: "Data & Spreadsheets",
+    shortName: "Data",
+    description: "Convert CSV, JSON, and Excel workbooks, and sort or filter tables.",
+    icon: "Table2",
+    accentClass: "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200/70 dark:border-emerald-800/60",
+    iconBoxClass: "bg-emerald-50 text-emerald-600 border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-800/60",
+  },
+  {
+    id: "generators",
+    name: "Generators",
+    shortName: "Generators",
+    description: "Create invoices, QR codes, strong passwords, and fair random picks.",
+    icon: "Sparkles",
+    accentClass: "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200/70 dark:border-amber-800/60",
+    iconBoxClass: "bg-amber-50 text-amber-600 border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-400 dark:border-amber-800/60",
+  },
+];
+
+export const TOOLS: ToolMeta[] = [
+  // ================= DOCUMENTS (8) =================
+  {
+    slug: "pdf-merge",
+    name: "PDF Merge",
+    description: "Combine multiple PDF documents into one ordered file right in your browser.",
+    category: "documents",
+    subcategory: "Organize",
+    icon: "Files",
+    keywords: ["pdf", "merge", "combine", "join", "documents", "append"],
+    acceptExtensions: ["pdf"],
+    howItWorks: [
+      "Drop two or more PDF files into the input zone.",
+      "Reorder files using the up/down controls and verify page counts.",
+      "pdf-lib stitches the pages together locally in memory and produces a single downloadable PDF.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Merge PDFs" }],
+    related: ["pdf-split", "pdf-rotate", "images-to-pdf"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "pdf-split",
+    name: "PDF Split",
+    description: "Extract specific page ranges or split every page of a PDF into separate files.",
+    category: "documents",
+    subcategory: "Organize",
+    icon: "Scissors",
+    keywords: ["pdf", "split", "extract", "pages", "cut", "separate"],
+    acceptExtensions: ["pdf"],
+    howItWorks: [
+      "Select or drop a PDF document to inspect its total page count.",
+      "Enter custom page ranges (for example 1-3, 5, 8-10) or choose Split All Pages.",
+      "Download a single extracted PDF or a ZIP archive containing every split file.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Split PDF" }],
+    related: ["pdf-merge", "pdf-rotate", "pdf-to-images"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "pdf-rotate",
+    name: "Rotate PDF",
+    description: "Rotate all or selected PDF pages by 90°, 180°, or 270° and save cleanly.",
+    category: "documents",
+    subcategory: "Organize",
+    icon: "RotateCw",
+    keywords: ["pdf", "rotate", "orientation", "portrait", "landscape", "90"],
+    acceptExtensions: ["pdf"],
+    howItWorks: [
+      "Drop a PDF file to inspect its page count.",
+      "Pick a rotation angle (90° CW, 180°, or 90° CCW) and apply to all pages or specific page ranges.",
+      "Download the rotated PDF immediately with zero quality loss.",
+    ],
+    related: ["pdf-merge", "pdf-split", "pdf-compress"],
+    heavyLib: true,
+  },
+  {
+    slug: "pdf-compress",
+    name: "Compress PDF",
+    description: "Shrink PDF file size by optimizing DPI & JPEG quality or stripping unused metadata.",
+    category: "documents",
+    subcategory: "Compress & repair",
+    icon: "FileArchive",
+    keywords: ["pdf", "compress", "reduce", "shrink", "100kb", "200kb", "optimize"],
+    acceptExtensions: ["pdf"],
+    howItWorks: [
+      "Drop any PDF document into the compressor.",
+      "Choose Lossless structural cleanup or Rasterize & Compress (adjustable DPI and quality) for scanned PDFs.",
+      "Compare before/after file sizes and download the smaller PDF locally.",
+    ],
+    related: ["pdf-to-images", "image-compress", "pdf-split"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "pdf-to-images",
+    name: "PDF to Images",
+    description: "Render PDF pages into crisp PNG, JPG, or WebP images locally.",
+    category: "documents",
+    subcategory: "Convert from PDF",
+    icon: "FileImage",
+    keywords: ["pdf", "images", "png", "jpg", "webp", "render", "convert"],
+    acceptExtensions: ["pdf"],
+    howItWorks: [
+      "Upload a PDF file; pages are decoded using Mozilla PDF.js inside your browser.",
+      "Choose output format (PNG, JPG, WebP) and resolution scale (1x, 1.5x, 2x, 3x).",
+      "Download individual page images or package all pages into a single ZIP file.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Render pages" }],
+    related: ["images-to-pdf", "pdf-compress", "image-compress"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "images-to-pdf",
+    name: "Images to PDF",
+    description: "Turn JPG, PNG, or WebP images into a clean, print-ready PDF document.",
+    category: "documents",
+    subcategory: "Convert to PDF",
+    icon: "FilePlus2",
+    keywords: ["images", "pdf", "jpg to pdf", "png to pdf", "convert", "scan"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Drop one or more images and arrange them in the desired page order.",
+      "Pick page size (A4, Letter, or Fit to Image), orientation, and margin.",
+      "Click Create PDF to embed the images locally and download immediately.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Create PDF" }],
+    related: ["pdf-merge", "pdf-to-images", "image-compress"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "markdown-to-html",
+    name: "Markdown to HTML",
+    description: "Convert GitHub-flavored Markdown into clean, sanitized HTML markup.",
+    category: "documents",
+    subcategory: "Word & Docs",
+    icon: "FileCode2",
+    keywords: ["markdown", "html", "convert", "gfm", "sanitize"],
+    acceptExtensions: ["md", "markdown", "txt"],
+    howItWorks: [
+      "Paste Markdown or upload a .md file in the left editor.",
+      "Toggle between HTML fragment or full standalone HTML document output.",
+      "All output is sanitized with DOMPurify before previewing, copying, or downloading.",
+    ],
+    related: ["markdown-preview", "html-entities", "word-counter"],
+    heavyLib: true,
+  },
+  {
+    slug: "markdown-preview",
+    name: "Markdown Preview",
+    description: "Write and preview Markdown side-by-side with quick formatting controls.",
+    category: "documents",
+    subcategory: "Word & Docs",
+    icon: "BookOpen",
+    keywords: ["markdown", "editor", "preview", "notes", "readme"],
+    acceptExtensions: ["md", "markdown"],
+    howItWorks: [
+      "Type or paste Markdown on the left using the toolbar for headings, lists, code, or tables.",
+      "See the rendered GitHub-flavored document update instantaneously on the right.",
+      "Export your document as .md, .html, or print directly to PDF via your browser.",
+    ],
+    related: ["markdown-to-html", "word-counter", "reading-time-estimator"],
+    heavyLib: true,
+  },
+
+  // ================= IMAGES (9) =================
+  {
+    slug: "image-compress",
+    name: "Compress JPG / PNG / WebP",
+    description: "Shrink image file sizes dramatically with real-time quality and target-KB control.",
+    category: "images",
+    subcategory: "Compress & resize",
+    icon: "Minimize2",
+    keywords: ["compress", "image", "jpg", "png", "webp", "reduce size", "kb", "optimize"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Drop one or multiple images into the compressor.",
+      "Adjust quality slider, optional max width, or target file size in KB.",
+      "Your browser re-encodes pixels via HTML5 Canvas—compare savings and download single or ZIP.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Compress" }],
+    related: ["exam-photo-resizer", "image-resize", "exif-viewer-remover"],
+    popular: true,
+  },
+  {
+    slug: "image-resize",
+    name: "Image Resize",
+    description: "Resize images by exact pixels or percentage while preserving aspect ratio.",
+    category: "images",
+    subcategory: "Compress & resize",
+    icon: "Maximize2",
+    keywords: ["resize", "dimensions", "width", "height", "scale", "pixels"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp", "gif", "bmp"],
+    howItWorks: [
+      "Upload any JPG, PNG, WebP, or GIF image to view its original dimensions.",
+      "Enter target width/height (with optional aspect lock) or pick a preset.",
+      "Preview the resized image and download in your chosen format.",
+    ],
+    related: ["exam-photo-resizer", "image-compress", "image-crop"],
+  },
+  {
+    slug: "exam-photo-resizer",
+    name: "Exam Photo & Signature Resizer",
+    description: "Resize passport photos (20–50 KB) and signatures (10–20 KB) for online forms.",
+    category: "images",
+    subcategory: "Photos & forms",
+    icon: "Camera",
+    keywords: ["passport", "exam", "photo", "signature", "ssc", "upsc", "kb", "resizer"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Choose a preset (Passport 35×45mm, Web Photo 200×230 px, Signature 140×60 px, or Custom).",
+      "Set a strict max KB target (such as 20 KB or 50 KB) and optional plain white backdrop.",
+      "Your browser resizes and compresses automatically to fit below the KB limit.",
+    ],
+    related: ["image-compress", "image-crop", "background-color-picker"],
+    popular: true,
+  },
+  {
+    slug: "image-convert",
+    name: "Image Format Converter",
+    description: "Batch-convert images between PNG, JPG, and WebP with transparency control.",
+    category: "images",
+    subcategory: "Convert",
+    icon: "RefreshCw",
+    keywords: ["convert", "png", "jpg", "webp", "format", "transparent"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp", "svg", "gif", "bmp"],
+    howItWorks: [
+      "Drop one or more images (PNG, JPG, WebP, SVG, BMP, GIF).",
+      "Choose target format, quality, and background fill when converting transparent PNGs to JPG.",
+      "Download converted files individually or together as a ZIP archive.",
+    ],
+    related: ["image-compress", "image-resize", "background-color-picker"],
+  },
+  {
+    slug: "image-crop",
+    name: "Image Crop",
+    description: "Crop, rotate, and flip images with interactive handles and aspect presets.",
+    category: "images",
+    subcategory: "Compress & resize",
+    icon: "Crop",
+    keywords: ["crop", "trim", "rotate", "flip", "aspect ratio", "photo"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Upload an image and drag the crop frame or choose an aspect preset (1:1, 4:3, 16:9).",
+      "Fine-tune coordinates or rotate/flip the image if needed.",
+      "Apply crop to generate a crisp downloadable image.",
+    ],
+    related: ["image-resize", "exam-photo-resizer", "image-filters"],
+  },
+  {
+    slug: "image-filters",
+    name: "Image Filters & B&W",
+    description: "Convert to black & white or tune brightness, contrast, saturation, and blur.",
+    category: "images",
+    subcategory: "Edit & enhance",
+    icon: "SlidersHorizontal",
+    keywords: ["filter", "black and white", "grayscale", "brightness", "contrast", "sepia"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Upload any photo to preview live Canvas filter adjustments.",
+      "Apply one-click presets (B&W Document, High Contrast, Sepia) or fine-tune sliders.",
+      "Download the enhanced PNG, JPG, or WebP immediately.",
+    ],
+    related: ["image-watermark", "image-crop", "image-compress"],
+  },
+  {
+    slug: "image-watermark",
+    name: "Add Watermark to Image",
+    description: "Stamp custom text or tiled diagonal watermarks with opacity and angle controls.",
+    category: "images",
+    subcategory: "Edit & enhance",
+    icon: "Stamp",
+    keywords: ["watermark", "stamp", "copyright", "text", "image", "protect"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Upload an image and type your watermark text (such as CONFIDENTIAL or a brand name).",
+      "Choose single corner placement or tiled diagonal coverage, color, size, and opacity.",
+      "Download the watermarked image locally.",
+    ],
+    related: ["image-filters", "image-compress", "exif-viewer-remover"],
+  },
+  {
+    slug: "exif-viewer-remover",
+    name: "EXIF Viewer & Remover",
+    description: "Inspect hidden camera and GPS metadata in photos and strip it cleanly.",
+    category: "images",
+    subcategory: "Inspect & privacy",
+    icon: "ShieldAlert",
+    keywords: ["exif", "metadata", "gps", "privacy", "strip", "remove", "camera"],
+    acceptExtensions: ["jpg", "jpeg", "png", "webp", "tiff"],
+    howItWorks: [
+      "Drop a photo to scan embedded EXIF, GPS location, TIFF, and XMP tags locally.",
+      "Review any sensitive device or location metadata found.",
+      "Click Strip Metadata to export a clean image with zero identifying tags.",
+    ],
+    related: ["image-compress", "image-convert", "hash-generator"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "background-color-picker",
+    name: "Background Color Picker",
+    description: "Sample pixel colors from any image or fill transparent backgrounds with solid colors.",
+    category: "images",
+    subcategory: "Photos & forms",
+    icon: "Pipette",
+    keywords: ["color picker", "eyedropper", "background", "transparent", "png", "palette"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Upload an image to sample exact pixel colors (HEX/RGB/HSL) and extract dominant colors.",
+      "Or pick a solid background color to place behind transparent PNGs or keyed backgrounds.",
+      "Copy extracted color codes or download the composited image.",
+    ],
+    related: ["color-converter", "exam-photo-resizer", "image-convert"],
+    popular: true,
+  },
+
+  // ================= AUDIO & VIDEO (3) =================
+  {
+    slug: "audio-trimmer",
+    name: "Audio Trimmer & Volume",
+    description: "Visualize waveforms, trim start/end timestamps, adjust volume, and export WAV.",
+    category: "audio-video",
+    subcategory: "Audio",
+    icon: "Volume2",
+    keywords: ["audio", "trim", "cut", "mp3", "wav", "waveform", "volume", "clip"],
+    acceptExtensions: ["mp3", "wav", "ogg", "m4a", "aac", "flac", "webm"],
+    howItWorks: [
+      "Drop an MP3, WAV, OGG, or M4A audio file to decode and render its waveform via Web Audio API.",
+      "Set exact start/end seconds and gain/volume multiplier, and preview playback.",
+      "Export the trimmed audio cleanly as an uncompressed WAV file offline.",
+    ],
+    related: ["audio-to-wav", "video-frame-extractor"],
+  },
+  {
+    slug: "audio-to-wav",
+    name: "Audio to WAV Converter",
+    description: "Convert MP3, OGG, M4A, or WebM audio tracks into clean PCM WAV files locally.",
+    category: "audio-video",
+    subcategory: "Audio",
+    icon: "Music",
+    keywords: ["audio", "wav", "mp3 to wav", "convert", "pcm", "sound"],
+    acceptExtensions: ["mp3", "ogg", "m4a", "aac", "webm", "flac", "wav"],
+    howItWorks: [
+      "Select any browser-playable audio file.",
+      "Choose mono or stereo channel output and inspect duration and sample rate.",
+      "Your browser decodes the audio track and writes a standard RIFF WAV file.",
+    ],
+    related: ["audio-trimmer", "video-frame-extractor"],
+  },
+  {
+    slug: "video-frame-extractor",
+    name: "Video Frame & Thumbnail Extractor",
+    description: "Scrub MP4 or WebM videos locally and save crisp PNG or JPG frames.",
+    category: "audio-video",
+    subcategory: "GIF & frames",
+    icon: "Film",
+    keywords: ["video", "thumbnail", "frame", "screenshot", "mp4", "webm", "extract"],
+    acceptExtensions: ["mp4", "webm", "mov", "m4v"],
+    howItWorks: [
+      "Drop a local MP4, WebM, or MOV video (it never uploads anywhere).",
+      "Scrub to any timestamp or jump by 1-second steps and capture still frames.",
+      "Download captured thumbnails individually as PNG or JPG.",
+    ],
+    related: ["image-compress", "audio-trimmer", "image-crop"],
+  },
+
+  // ================= TEXT & WRITING (9) =================
+  {
+    slug: "word-counter",
+    name: "Word & Character Counter",
+    description: "Count words, characters, sentences, paragraphs, and reading time in real time.",
+    category: "text-writing",
+    subcategory: "Count & analyse",
+    icon: "AlignLeft",
+    keywords: ["word", "character", "count", "length", "sentences", "density"],
+    acceptExtensions: ["txt"],
+    howItWorks: [
+      "Paste or type text into the editor on the left.",
+      "Live metrics update instantly—including characters with/without spaces and keyword density.",
+      "Set an optional character limit target for social posts, meta descriptions, or essays.",
+    ],
+    related: ["reading-time-estimator", "case-converter", "text-diff"],
+    popular: true,
+  },
+  {
+    slug: "reading-time-estimator",
+    name: "Reading Time Estimator",
+    description: "Estimate reading time, speaking duration, and readability score for any draft.",
+    category: "text-writing",
+    subcategory: "Count & analyse",
+    icon: "Clock",
+    keywords: ["reading time", "wpm", "speaking time", "readability", "flesch"],
+    howItWorks: [
+      "Paste an article, speech, or newsletter draft.",
+      "Adjust reading speed (WPM) and speaking pace presets.",
+      "Review estimated reading/speaking minutes and Flesch Reading Ease score.",
+    ],
+    related: ["word-counter", "markdown-preview", "case-converter"],
+  },
+  {
+    slug: "case-converter",
+    name: "Case Converter",
+    description: "Convert text between Title Case, UPPERCASE, camelCase, snake_case, and more.",
+    category: "text-writing",
+    subcategory: "Clean & transform",
+    icon: "CaseSensitive",
+    keywords: ["case", "uppercase", "lowercase", "title case", "camelcase", "snake_case", "kebab"],
+    howItWorks: [
+      "Enter text in the input area on the left.",
+      "Select any target casing style—including programming styles like camelCase and kebab-case.",
+      "Copy the transformed output with one click or download as a .txt file.",
+    ],
+    related: ["word-counter", "sort-lines", "find-and-replace"],
+  },
+  {
+    slug: "remove-duplicate-lines",
+    name: "Remove Duplicate Lines",
+    description: "Clean lists by removing repeated lines with case and whitespace controls.",
+    category: "text-writing",
+    subcategory: "Clean & transform",
+    icon: "ListFilter",
+    keywords: ["duplicate", "unique", "lines", "dedupe", "clean", "list"],
+    howItWorks: [
+      "Paste a list or text block with one item per line.",
+      "Configure case sensitivity, whitespace trimming, and empty-line removal.",
+      "View deduplicated output plus a summary of how many duplicates were removed.",
+    ],
+    related: ["sort-lines", "find-and-replace", "text-extractor"],
+  },
+  {
+    slug: "sort-lines",
+    name: "Sort Lines",
+    description: "Sort text lines alphabetically, numerically, by length, or shuffle randomly.",
+    category: "text-writing",
+    subcategory: "Clean & transform",
+    icon: "ArrowUpDown",
+    keywords: ["sort", "alphabetical", "numeric", "shuffle", "reverse", "lines"],
+    howItWorks: [
+      "Paste multi-line text into the left panel.",
+      "Choose A-Z, Z-A, Natural Numeric, Line Length, Reverse, or Random Shuffle.",
+      "Optionally ignore case or remove duplicates, then copy or download.",
+    ],
+    related: ["remove-duplicate-lines", "case-converter", "csv-viewer-sorter"],
+  },
+  {
+    slug: "find-and-replace",
+    name: "Find & Replace",
+    description: "Search and replace text with live match highlighting and RegEx support.",
+    category: "text-writing",
+    subcategory: "Clean & transform",
+    icon: "Replace",
+    keywords: ["find", "replace", "search", "regex", "text", "bulk"],
+    howItWorks: [
+      "Paste your source text and enter the search term and replacement text.",
+      "Toggle case sensitivity, whole-word matching, or Regular Expression mode.",
+      "See every match highlighted live and copy or download the updated text.",
+    ],
+    related: ["regex-tester", "remove-duplicate-lines", "text-diff"],
+  },
+  {
+    slug: "text-diff",
+    name: "Text Diff Checker",
+    description: "Compare two blocks of text line-by-line and highlight additions and removals.",
+    category: "text-writing",
+    subcategory: "Compare & extract",
+    icon: "GitCompare",
+    keywords: ["diff", "compare", "text", "changes", "merge", "difference"],
+    howItWorks: [
+      "Paste Original text on the left and Modified text on the right.",
+      "Optionally ignore whitespace or letter casing.",
+      "Inspect color-coded added, removed, and unchanged lines instantly.",
+    ],
+    related: ["find-and-replace", "json-formatter", "word-counter"],
+  },
+  {
+    slug: "text-extractor",
+    name: "Email, URL & Phone Extractor",
+    description: "Extract and deduplicate emails, URLs, phone numbers, or IPs from messy text.",
+    category: "text-writing",
+    subcategory: "Compare & extract",
+    icon: "AtSign",
+    keywords: ["extract", "email", "url", "phone", "links", "ips", "scraper"],
+    howItWorks: [
+      "Paste raw text, HTML, logs, or notes into the input box.",
+      "Pick what to extract (Emails, URLs, Phone numbers, or IPv4 addresses).",
+      "Deduplicated matches appear immediately—copy as a list or export CSV.",
+    ],
+    related: ["regex-tester", "remove-duplicate-lines", "csv-to-json"],
+  },
+  {
+    slug: "lorem-ipsum",
+    name: "Lorem Ipsum Generator",
+    description: "Generate placeholder paragraphs, sentences, words, or bullet lists instantly.",
+    category: "text-writing",
+    subcategory: "Write & edit",
+    icon: "TextQuote",
+    keywords: ["lorem", "ipsum", "placeholder", "dummy text", "copy"],
+    howItWorks: [
+      "Choose output unit (paragraphs, sentences, words, or list items) and quantity.",
+      "Toggle classic Latin Lorem Ipsum or modern office copy, plus optional HTML tags.",
+      "Copy generated placeholder text with one click.",
+    ],
+    related: ["word-counter", "markdown-preview", "random-number-picker"],
+  },
+
+  // ================= DEVELOPER (10) =================
+  {
+    slug: "json-formatter",
+    name: "JSON Formatter & Validator",
+    description: "Beautify, minify, validate, sort keys, and inspect JSON in an interactive tree.",
+    category: "developer",
+    subcategory: "Format & validate",
+    icon: "Braces",
+    keywords: ["json", "format", "validate", "lint", "minify", "tree", "pretty"],
+    acceptExtensions: ["json"],
+    howItWorks: [
+      "Paste raw JSON or drop a .json file into the left editor.",
+      "Validation runs instantaneously, highlighting exact line and column syntax errors.",
+      "Switch between formatted code, minified output, or collapsible Tree View.",
+    ],
+    shortcuts: [{ keys: "Ctrl+Enter", label: "Format JSON" }],
+    related: ["json-to-csv", "csv-to-json", "base64"],
+    popular: true,
+  },
+  {
+    slug: "base64",
+    name: "Base64 Encode / Decode",
+    description: "Encode and decode UTF-8 text or files to Base64 and URL-safe Base64.",
+    category: "developer",
+    subcategory: "Encode & security",
+    icon: "Binary",
+    keywords: ["base64", "encode", "decode", "utf8", "data url", "file"],
+    howItWorks: [
+      "Choose Encode or Decode mode and paste text or drop a small file.",
+      "Handles full UTF-8 characters safely and supports URL-safe Base64 (- and _).",
+      "Copy the encoded string or download decoded output directly.",
+    ],
+    related: ["url-encoder", "html-entities", "hash-generator"],
+  },
+  {
+    slug: "url-encoder",
+    name: "URL Encode / Decode",
+    description: "Encode/decode URL strings and inspect or edit query string parameters.",
+    category: "developer",
+    subcategory: "Encode & security",
+    icon: "Link2",
+    keywords: ["url", "encode", "decode", "percent", "query", "params"],
+    howItWorks: [
+      "Paste any URL or query string to encode or decode with encodeURIComponent/encodeURI.",
+      "Automatically parses query parameters into an editable key-value table.",
+      "Modify parameters and copy the clean, properly encoded URL.",
+    ],
+    related: ["base64", "html-entities", "qr-code-generator"],
+  },
+  {
+    slug: "html-entities",
+    name: "HTML Entity Encoder / Decoder",
+    description: "Escape special characters into HTML entities or decode escaped markup safely.",
+    category: "developer",
+    subcategory: "Encode & security",
+    icon: "Code",
+    keywords: ["html", "entities", "escape", "unescape", "encode", "decode", "xss"],
+    howItWorks: [
+      "Paste raw HTML/text and switch between Encode and Decode modes.",
+      "Optionally encode all non-ASCII characters as numeric entities (&#123;).",
+      "Copy or download clean escaped output.",
+    ],
+    related: ["url-encoder", "base64", "markdown-to-html"],
+  },
+  {
+    slug: "uuid-generator",
+    name: "UUID Generator",
+    description: "Generate cryptographically random UUID v4 and time-ordered UUID v7 batches.",
+    category: "developer",
+    subcategory: "Encode & security",
+    icon: "Fingerprint",
+    keywords: ["uuid", "guid", "v4", "v7", "id", "unique", "random"],
+    howItWorks: [
+      "Select UUID v4 (random) or UUID v7 (sortable timestamp) and batch quantity up to 1,000.",
+      "Customize uppercase, hyphens, or braces formatting.",
+      "Uses Web Crypto API (crypto.getRandomValues) locally—copy all or download .txt/.json.",
+    ],
+    related: ["password-generator", "hash-generator", "random-number-picker"],
+  },
+  {
+    slug: "hash-generator",
+    name: "Hash Generator (SHA-256)",
+    description: "Compute SHA-256, SHA-1, SHA-384, and SHA-512 checksums for text or files.",
+    category: "developer",
+    subcategory: "Encode & security",
+    icon: "ShieldCheck",
+    keywords: ["hash", "sha256", "sha512", "checksum", "digest", "hmac", "verify"],
+    howItWorks: [
+      "Type text or drop any local file to compute cryptographic digests using Web Crypto SubtleCrypto.",
+      "Compare a calculated hash against an expected checksum to verify file integrity.",
+      "Optionally provide a secret key to generate HMAC-SHA256 signatures.",
+    ],
+    related: ["password-generator", "base64", "uuid-generator"],
+  },
+  {
+    slug: "unix-timestamp",
+    name: "Unix Timestamp Converter",
+    description: "Convert epoch seconds or milliseconds to ISO 8601, UTC, and local dates.",
+    category: "developer",
+    subcategory: "Time & regex",
+    icon: "Clock",
+    keywords: ["unix", "timestamp", "epoch", "date", "iso", "utc", "milliseconds"],
+    howItWorks: [
+      "View the live current Unix epoch ticking in seconds and milliseconds.",
+      "Enter any Unix timestamp (auto-detects seconds vs milliseconds) or pick a human date/time.",
+      "Copy ISO 8601, UTC, RFC 2822, or relative duration strings.",
+    ],
+    related: ["date-difference-calculator", "json-formatter", "uuid-generator"],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    description: "Test JavaScript regular expressions with live match highlighting and capture groups.",
+    category: "developer",
+    subcategory: "Time & regex",
+    icon: "Regex",
+    keywords: ["regex", "regexp", "regular expression", "match", "groups", "pattern"],
+    howItWorks: [
+      "Enter a pattern and toggle flags (g, i, m, s, u) or load a common preset.",
+      "Paste test strings below to see matches highlighted inline in real time.",
+      "Inspect capture groups and match indices in the results table.",
+    ],
+    related: ["find-and-replace", "text-extractor", "url-encoder"],
+  },
+  {
+    slug: "seo-meta-generator",
+    name: "SEO Meta & Robots.txt Generator",
+    description: "Build Open Graph meta tags and robots.txt rules with live search snippet preview.",
+    category: "developer",
+    subcategory: "Web & SEO",
+    icon: "Globe",
+    keywords: ["seo", "meta tags", "open graph", "robots.txt", "sitemap", "twitter card"],
+    howItWorks: [
+      "Fill in your page title, meta description, canonical URL, and social image URL.",
+      "Preview how the link appears in Google search results and generate clean <meta> HTML.",
+      "Switch to the Robots.txt tab to generate crawler allow/disallow rules.",
+    ],
+    related: ["markdown-to-html", "qr-code-generator", "color-converter"],
+  },
+  {
+    slug: "color-converter",
+    name: "Color Converter (HEX / RGB / HSL)",
+    description: "Convert colors across HEX, RGB, HSL, and check WCAG contrast accessibility.",
+    category: "developer",
+    subcategory: "Web & SEO",
+    icon: "Palette",
+    keywords: ["color", "hex", "rgb", "hsl", "contrast", "wcag", "palette"],
+    howItWorks: [
+      "Enter any HEX, RGB, or HSL color or pick interactively.",
+      "Instantly view equivalent HEX, RGB, HSL, and CSS custom property formats.",
+      "Check WCAG AA/AAA contrast ratios against light and dark backgrounds and copy tints/shades.",
+    ],
+    related: ["background-color-picker", "qr-code-generator", "seo-meta-generator"],
+  },
+
+  // ================= CALCULATORS & CONVERTERS (8) =================
+  {
+    slug: "unit-converter",
+    name: "Unit Converter",
+    description: "Convert length, weight, temperature, data storage, and time units accurately.",
+    category: "calculators-converters",
+    subcategory: "Everyday maths & units",
+    icon: "ArrowLeftRight",
+    keywords: ["unit", "convert", "length", "weight", "temperature", "data", "time", "metric"],
+    howItWorks: [
+      "Select a category: Length, Weight, Temperature, Data Storage, or Time.",
+      "Type a value and pick source and target units—or view all equivalent units at once.",
+      "Swap source and target units with a single click.",
+    ],
+    related: ["percentage-calculator", "date-difference-calculator", "loan-emi-calculator"],
+  },
+  {
+    slug: "percentage-calculator",
+    name: "Percentage Calculator",
+    description: "Solve percent of a number, percentage change, discounts, and ratios clearly.",
+    category: "calculators-converters",
+    subcategory: "Everyday maths & units",
+    icon: "Percent",
+    keywords: ["percentage", "percent", "change", "increase", "decrease", "discount"],
+    howItWorks: [
+      "Enter numbers into any of the three quick percentage calculators.",
+      "View instant results alongside the exact step-by-step formula used.",
+      "Copy any computed value to your clipboard.",
+    ],
+    related: ["gst-vat-calculator", "tip-splitter", "loan-emi-calculator"],
+  },
+  {
+    slug: "age-calculator",
+    name: "Age Calculator",
+    description: "Calculate exact age in years, months, days, and next birthday countdown.",
+    category: "calculators-converters",
+    subcategory: "Dates & time",
+    icon: "Cake",
+    keywords: ["age", "birthday", "dob", "years", "months", "days", "countdown"],
+    howItWorks: [
+      "Select your Date of Birth and an optional target 'Age on Date' (defaults to today).",
+      "See exact age breakdown, day of the week you were born, and days until your next birthday.",
+      "Review total months, weeks, days, and hours lived.",
+    ],
+    related: ["date-difference-calculator", "unix-timestamp", "percentage-calculator"],
+  },
+  {
+    slug: "date-difference-calculator",
+    name: "Date Difference Calculator",
+    description: "Find exact duration, total days, and business days between two dates.",
+    category: "calculators-converters",
+    subcategory: "Dates & time",
+    icon: "CalendarDays",
+    keywords: ["date", "difference", "days", "business days", "duration", "add days"],
+    howItWorks: [
+      "Pick a start date and end date to calculate years, months, weeks, and days between them.",
+      "Automatically counts weekday business days excluding Saturdays and Sundays.",
+      "Switch to the Add/Subtract Days tab to find past or future target dates.",
+    ],
+    related: ["age-calculator", "unit-converter", "loan-emi-calculator"],
+  },
+  {
+    slug: "loan-emi-calculator",
+    name: "Loan / EMI Calculator",
+    description: "Calculate monthly loan payments, total interest, and full amortization schedule.",
+    category: "calculators-converters",
+    subcategory: "Business finance",
+    icon: "Landmark",
+    keywords: ["loan", "emi", "mortgage", "interest", "amortization", "finance"],
+    howItWorks: [
+      "Enter loan principal, annual interest rate, and tenure in years or months.",
+      "Review monthly EMI, principal-to-interest breakdown bar, and total payable amount.",
+      "Inspect the full amortization schedule and export it as a CSV spreadsheet.",
+    ],
+    related: ["sip-calculator", "gst-vat-calculator", "percentage-calculator"],
+    popular: true,
+  },
+  {
+    slug: "sip-calculator",
+    name: "SIP & Compound Interest Calculator",
+    description: "Project monthly SIP and lumpsum compound growth with yearly wealth breakdown.",
+    category: "calculators-converters",
+    subcategory: "Investments & savings",
+    icon: "TrendingUp",
+    keywords: ["sip", "compound interest", "mutual fund", "investment", "returns", "wealth"],
+    howItWorks: [
+      "Switch between Monthly SIP and One-Time Lumpsum modes.",
+      "Set contribution amount, expected annual return %, and investment horizon in years.",
+      "Compare invested principal vs estimated returns and export the year-by-year table as CSV.",
+    ],
+    related: ["loan-emi-calculator", "percentage-calculator", "gst-vat-calculator"],
+  },
+  {
+    slug: "gst-vat-calculator",
+    name: "GST / VAT & Discount Calculator",
+    description: "Add or extract GST/VAT tax (5%, 12%, 18%, 28%, custom) and net discounts.",
+    category: "calculators-converters",
+    subcategory: "Tax & billing",
+    icon: "BadgePercent",
+    keywords: ["gst", "vat", "tax", "cgst", "sgst", "inclusive", "exclusive", "discount"],
+    howItWorks: [
+      "Enter base or gross amount and choose Exclusive (add tax) or Inclusive (extract tax).",
+      "Pick standard presets (5%, 12%, 18%, 28%, or custom rate) and optional discount %.",
+      "See net amount, CGST/SGST split, tax amount, and grand total instantly.",
+    ],
+    related: ["invoice-generator", "percentage-calculator", "loan-emi-calculator"],
+  },
+  {
+    slug: "tip-splitter",
+    name: "Tip Splitter",
+    description: "Split restaurant bills, tax, and tips fairly per person with rounding options.",
+    category: "calculators-converters",
+    subcategory: "Everyday maths & units",
+    icon: "Receipt",
+    keywords: ["tip", "split", "bill", "calculator", "per person", "restaurant"],
+    howItWorks: [
+      "Enter the bill subtotal, optional tax, tip percentage preset, and group size.",
+      "Enable per-person rounding up if you prefer clean whole-currency amounts.",
+      "Copy a neat split summary to share with your group.",
+    ],
+    related: ["percentage-calculator", "gst-vat-calculator", "random-number-picker"],
+  },
+
+  // ================= DATA & SPREADSHEETS (4) =================
+  {
+    slug: "csv-to-json",
+    name: "CSV to JSON",
+    description: "Parse CSV or TSV data into structured JSON arrays with auto-detected delimiters.",
+    category: "data-spreadsheets",
+    subcategory: "Convert data",
+    icon: "FileSpreadsheet",
+    keywords: ["csv", "json", "tsv", "convert", "parse", "spreadsheet"],
+    acceptExtensions: ["csv", "tsv"],
+    howItWorks: [
+      "Paste CSV text or drop a .csv / .tsv file.",
+      "PapaParse auto-detects delimiters and supports header rows and numeric type inference.",
+      "Copy formatted or minified JSON or download as a .json file.",
+    ],
+    related: ["json-to-csv", "csv-viewer-sorter", "excel-to-csv"],
+    heavyLib: true,
+  },
+  {
+    slug: "json-to-csv",
+    name: "JSON to CSV",
+    description: "Flatten JSON object arrays into clean CSV spreadsheets ready for Excel.",
+    category: "data-spreadsheets",
+    subcategory: "Convert data",
+    icon: "Sheet",
+    keywords: ["json", "csv", "excel", "flatten", "export", "convert"],
+    acceptExtensions: ["json"],
+    howItWorks: [
+      "Paste a JSON array of objects or upload a .json file.",
+      "Nested properties are flattened cleanly with dot notation (for example user.email).",
+      "Preview the table and copy or download the UTF-8 CSV file.",
+    ],
+    related: ["csv-to-json", "json-formatter", "csv-viewer-sorter"],
+    heavyLib: true,
+  },
+  {
+    slug: "csv-viewer-sorter",
+    name: "CSV Viewer & Sorter",
+    description: "Inspect, search, sort columns, and export filtered CSV spreadsheet tables.",
+    category: "data-spreadsheets",
+    subcategory: "Inspect tables",
+    icon: "Table",
+    keywords: ["csv", "viewer", "table", "sort", "filter", "stats", "spreadsheet"],
+    acceptExtensions: ["csv", "tsv"],
+    howItWorks: [
+      "Drop a .csv file or paste tabular text to render an interactive spreadsheet view.",
+      "Click any column header to sort ascending/descending or search across all rows.",
+      "Export the filtered and sorted view as a clean CSV.",
+    ],
+    related: ["csv-to-json", "excel-to-csv", "json-to-csv"],
+    heavyLib: true,
+  },
+  {
+    slug: "excel-to-csv",
+    name: "Excel (XLSX) to CSV",
+    description: "Convert .xlsx and .xls workbooks to CSV or JSON with multi-sheet preview.",
+    category: "data-spreadsheets",
+    subcategory: "Convert data",
+    icon: "FileDown",
+    keywords: ["excel", "xlsx", "xls", "csv", "sheet", "workbook", "convert"],
+    acceptExtensions: ["xlsx", "xls", "ods"],
+    howItWorks: [
+      "Upload an .xlsx, .xls, or .ods spreadsheet directly in your browser.",
+      "Switch between workbook sheets and inspect the live table preview.",
+      "Download the active sheet as CSV or JSON without sending files anywhere.",
+    ],
+    related: ["csv-viewer-sorter", "csv-to-json", "json-to-csv"],
+    heavyLib: true,
+    popular: true,
+  },
+
+  // ================= GENERATORS (4) =================
+  {
+    slug: "invoice-generator",
+    name: "Invoice & Receipt Generator",
+    description: "Create itemized invoices with tax, discounts, and currency—print or save as PDF.",
+    category: "generators",
+    subcategory: "Business documents",
+    icon: "ReceiptText",
+    keywords: ["invoice", "bill", "receipt", "tax", "gst", "quotation", "pdf", "business"],
+    howItWorks: [
+      "Enter your business name, client billing details, invoice number, and currency.",
+      "Add itemized rows with quantity, unit price, and optional tax % and discount.",
+      "Preview the print-ready invoice on the right and click Print / Save PDF.",
+    ],
+    related: ["gst-vat-calculator", "qr-code-generator", "loan-emi-calculator"],
+    popular: true,
+  },
+  {
+    slug: "qr-code-generator",
+    name: "QR Code Generator",
+    description: "Generate sharp QR codes for URLs, Wi-Fi, and text—download as PNG or SVG.",
+    category: "generators",
+    subcategory: "QR & barcodes",
+    icon: "QrCode",
+    keywords: ["qr", "qr code", "barcode", "wifi", "svg", "png", "link"],
+    howItWorks: [
+      "Pick a preset (URL/Text, Wi-Fi network, or Email) and enter your content.",
+      "Customize foreground/background colors, size, and error correction level.",
+      "Download a print-ready vector SVG or high-resolution PNG instantaneously.",
+    ],
+    related: ["url-encoder", "color-converter", "password-generator"],
+    heavyLib: true,
+    popular: true,
+  },
+  {
+    slug: "password-generator",
+    name: "Password Generator",
+    description: "Create high-entropy random passwords and passphrases with strength meter.",
+    category: "generators",
+    subcategory: "Passwords & IDs",
+    icon: "KeyRound",
+    keywords: ["password", "passphrase", "security", "entropy", "random", "generator"],
+    howItWorks: [
+      "Choose random character passwords or diceware-style memorable passphrases.",
+      "Generated strictly using crypto.getRandomValues inside your browser—never logged or sent.",
+      "Check real-time entropy bits and strength rating before copying.",
+    ],
+    related: ["uuid-generator", "hash-generator", "random-number-picker"],
+    popular: true,
+  },
+  {
+    slug: "random-number-picker",
+    name: "Random Number & List Picker",
+    description: "Pick fair cryptographic random numbers or draw random winners from any list.",
+    category: "generators",
+    subcategory: "Numbers & names",
+    icon: "Dices",
+    keywords: ["random", "number", "picker", "raffle", "dice", "lottery", "winner"],
+    howItWorks: [
+      "Switch between Numeric Range mode or Custom List/Name Picker mode.",
+      "Configure quantity, allow/disallow duplicates, and sorting preferences.",
+      "Click Pick to draw results using Web Crypto randomness and keep a local session history.",
+    ],
+    related: ["password-generator", "uuid-generator", "sort-lines"],
+  },
+];
+
+export const OUR_PICK_SLUGS = [
+  "pdf-merge",
+  "pdf-compress",
+  "image-compress",
+  "pdf-to-images",
+  "images-to-pdf",
+  "qr-code-generator",
+  "exam-photo-resizer",
+  "invoice-generator",
+] as const;
+
+export function getToolBySlug(slug: string): ToolMeta | undefined {
+  return TOOLS.find((tool) => tool.slug === slug);
+}
+
+export function getCategoryById(id: CategoryId): CategoryMeta | undefined {
+  return CATEGORIES.find((cat) => cat.id === id);
+}
+
+export function getToolsByCategory(id: CategoryId): ToolMeta[] {
+  return TOOLS.filter((tool) => tool.category === id);
+}
+
+export function getSubcategoriesForCategory(id: CategoryId): { name: string; tools: ToolMeta[] }[] {
+  const map = new Map<string, ToolMeta[]>();
+  for (const tool of getToolsByCategory(id)) {
+    const existing = map.get(tool.subcategory) || [];
+    existing.push(tool);
+    map.set(tool.subcategory, existing);
+  }
+  return Array.from(map.entries()).map(([name, tools]) => ({ name, tools }));
+}
+
+export function getRelatedTools(tool: ToolMeta): ToolMeta[] {
+  return tool.related
+    .map((slug) => getToolBySlug(slug))
+    .filter((t): t is ToolMeta => Boolean(t));
+}
+
+export function matchToolsForFile(fileName: string): ToolMeta[] {
+  const ext = fileName.split(".").pop()?.toLowerCase() || "";
+  if (!ext) return [];
+  return TOOLS.filter((tool) => tool.acceptExtensions?.includes(ext));
+}

@@ -1,0 +1,19 @@
+{
+  "name": "officeTools — Private Browser Productivity Suite",
+  "short_name": "officeTools",
+  "description": "Free, fast office and productivity tools that run entirely in your browser. Zero uploads, zero tracking, works offline.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#0f766e",
+  "orientation": "any",
+  "categories": ["productivity", "utilities", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

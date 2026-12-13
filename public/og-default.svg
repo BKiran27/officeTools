@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090B"/>
+  <circle cx="980" cy="120" r="280" fill="#0F766E" fill-opacity="0.22"/>
+  <rect x="72" y="72" width="56" height="56" rx="14" fill="#0F766E"/>
+  <text x="148" y="112" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="34" font-weight="700">officeTools</text>
+  <text x="72" y="290" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="64" font-weight="800">Office tools that respect</text>
+  <text x="72" y="368" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="64" font-weight="800">your privacy.</text>
+  <text x="72" y="450" fill="#A1A1AA" font-family="system-ui, sans-serif" font-size="28">38 fast, free browser utilities · Zero uploads · Works offline</text>
+</svg>
