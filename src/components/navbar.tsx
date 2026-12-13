@@ -6,6 +6,7 @@ import {
   Search,
   Sun,
   Moon,
+  Monitor,
   ChevronDown,
   Github,
   Menu,
@@ -26,7 +27,7 @@ import { ToolIcon } from "@/components/tool-icon";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const { resolvedTheme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<CategoryId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -61,6 +62,18 @@ export function Navbar() {
       window.removeEventListener("keydown", handleEsc);
     };
   }, []);
+
+  const cycleTheme = () => {
+    const next = theme === "system" ? "light" : theme === "light" ? "dark" : "system";
+    setTheme(next);
+  };
+
+  const themeLabel =
+    theme === "system"
+      ? "System theme (click for light)"
+      : theme === "light"
+        ? "Light theme (click for dark)"
+        : "Dark theme (click for system)";
 
   const activeCategory = openMenu ? CATEGORIES.find((c) => c.id === openMenu) : null;
   const activeGroups = openMenu ? getSubcategoriesForCategory(openMenu) : [];
@@ -155,11 +168,19 @@ export function Navbar() {
 
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+              onClick={cycleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
             >
-              {resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === "system" ? (
+                <Monitor className="h-3.5 w-3.5" />
+              ) : theme === "light" ? (
+                <Sun className="h-3.5 w-3.5" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden md:inline capitalize">{theme}</span>
             </button>
 
             <a

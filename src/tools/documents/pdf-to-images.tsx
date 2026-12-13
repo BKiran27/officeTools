@@ -9,6 +9,7 @@ import { Select } from "@/components/ui/input";
 import { DownloadButton, ResetButton } from "@/components/ui/action-buttons";
 import { useToast } from "@/components/providers/toast-provider";
 import { downloadBlob, formatBytes, stripFileExtension } from "@/lib/utils";
+import { withBasePath } from "@/lib/asset-path";
 
 interface RenderedPage {
   pageNumber: number;
@@ -35,7 +36,7 @@ export default function PdfToImagesTool() {
 
     try {
       const pdfjsLib = await import("pdfjs-dist");
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      pdfjsLib.GlobalWorkerOptions.workerSrc = withBasePath("/pdf.worker.min.mjs");
 
       const buf = await selectedFile.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;

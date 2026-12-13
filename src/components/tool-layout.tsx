@@ -161,6 +161,58 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
         <span>100% client-side execution</span>
       </div>
 
+      {/* On This Page Jump Links + Structured Documentation & Q&A */}
+      <section aria-label="Tool documentation" className="mt-10 rounded-xl border border-zinc-200/90 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/70">
+        <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-zinc-100 pb-4 text-xs dark:border-zinc-800">
+          <span className="font-semibold uppercase tracking-wider text-zinc-400">On this page:</span>
+          <a href="#how-to-use" className="rounded-full border border-zinc-200 px-3 py-1 font-medium text-zinc-700 hover:border-teal-600/40 hover:text-teal-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-teal-400">
+            How to use
+          </a>
+          <a href="#data-handling" className="rounded-full border border-zinc-200 px-3 py-1 font-medium text-zinc-700 hover:border-teal-600/40 hover:text-teal-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-teal-400">
+            How your data is handled
+          </a>
+          <a href="#tool-faq" className="rounded-full border border-zinc-200 px-3 py-1 font-medium text-zinc-700 hover:border-teal-600/40 hover:text-teal-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-teal-400">
+            Questions and answers
+          </a>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3 text-sm">
+          <div id="how-to-use" className="scroll-mt-24">
+            <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">About {tool.name}</h2>
+            <ol className="mt-2.5 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {tool.howItWorks.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </div>
+
+          <div id="data-handling" className="scroll-mt-24">
+            <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">How your data is handled</h2>
+            <p className="mt-2.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {tool.name} executes entirely inside your browser tab. Any files, images, spreadsheets, or text you open stay strictly on your device—nothing is uploaded, logged, or shared with remote servers.
+            </p>
+          </div>
+
+          <div id="tool-faq" className="scroll-mt-24">
+            <h2 className="font-semibold text-zinc-900 dark:text-zinc-100">Questions &amp; answers</h2>
+            <dl className="mt-2.5 space-y-2.5 text-xs">
+              <div>
+                <dt className="font-medium text-zinc-800 dark:text-zinc-200">Does it work offline?</dt>
+                <dd className="mt-0.5 text-zinc-600 dark:text-zinc-400">
+                  Yes. Once loaded or installed as a PWA, {tool.name} runs without an active internet connection.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-zinc-800 dark:text-zinc-200">Are there file limits or watermarks?</dt>
+                <dd className="mt-0.5 text-zinc-600 dark:text-zinc-400">
+                  No sign-up, no ads, and no watermarks. Processing speed depends only on your device memory.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* Related Tools */}
       {related.length > 0 && (
         <section aria-labelledby="related-tools-heading" className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800">

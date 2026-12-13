@@ -349,7 +349,7 @@ export function HomeClient() {
                   Our picks
                 </h2>
                 <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Chosen by utility, not by usage tracking
+                  Chosen by us, not by usage data
                 </span>
               </div>
 
@@ -371,6 +371,80 @@ export function HomeClient() {
                     </Link>
                   );
                 })}
+              </div>
+            </section>
+
+            {/* Spotlight Card (Official Documents, Signatures, Tax & Business) */}
+            <section
+              aria-labelledby="spotlight-docs-heading"
+              className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/80"
+            >
+              <div>
+                <h2
+                  id="spotlight-docs-heading"
+                  className="flex items-center gap-2 text-base font-bold text-zinc-900 dark:text-zinc-50"
+                >
+                  <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                  <span>Inspect signatures, redact IDs &amp; prepare portal documents</span>
+                </h2>
+                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                  Validate PDF signature fields, mask sensitive digits, or resize portal photos and PDFs below 100 KB:
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    "pdf-signature-inspector",
+                    "pdf-sign",
+                    "id-masker",
+                    "exam-photo-resizer",
+                    "pdf-compress",
+                    "pdf-watermark",
+                    "docx-converter",
+                    "pdf-viewer",
+                  ].map((slug) => {
+                    const tool = getToolBySlug(slug);
+                    if (!tool) return null;
+                    return (
+                      <Link
+                        key={slug}
+                        href={`/tools/${slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-900 dark:border-zinc-700/80 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-200"
+                      >
+                        <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>{tool.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-zinc-200/80 pt-5 dark:border-zinc-800">
+                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Finance, GST &amp; business workflow tools
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[
+                    "gst-vat-calculator",
+                    "loan-emi-calculator",
+                    "sip-calculator",
+                    "invoice-generator",
+                    "overtime-salary-calculator",
+                    "cbm-calculator",
+                    "discount-calculator",
+                  ].map((slug) => {
+                    const tool = getToolBySlug(slug);
+                    if (!tool) return null;
+                    return (
+                      <Link
+                        key={slug}
+                        href={`/tools/${slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-amber-500/50 hover:bg-amber-50 hover:text-amber-900 dark:border-zinc-700/80 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-amber-500/50 dark:hover:bg-amber-950/40 dark:hover:text-amber-200"
+                      >
+                        <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                        <span>{tool.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             </section>
 

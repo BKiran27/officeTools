@@ -61,6 +61,17 @@ import {
   Cake,
   BadgePercent,
   ReceiptText,
+  PenTool,
+  FileCheck2,
+  Eye,
+  StickyNote,
+  Captions,
+  FileCode,
+  FileSearch,
+  Barcode,
+  Tag,
+  Briefcase,
+  Package,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -125,6 +136,17 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   Cake,
   BadgePercent,
   ReceiptText,
+  PenTool,
+  FileCheck2,
+  Eye,
+  StickyNote,
+  Captions,
+  FileCode,
+  FileSearch,
+  Barcode,
+  Tag,
+  Briefcase,
+  Package,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

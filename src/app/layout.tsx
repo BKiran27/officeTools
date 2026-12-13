@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/site";
+import { withBasePath } from "@/lib/asset-path";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
 import { Navbar } from "@/components/navbar";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s — officeTools",
   },
   description: SITE_CONFIG.description,
-  manifest: "/manifest.webmanifest",
+  manifest: withBasePath("/manifest.webmanifest"),
   applicationName: SITE_CONFIG.name,
   keywords: [
     "office tools",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     title: "officeTools — Office tools that respect your privacy",
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
-    images: [{ url: "/og-default.svg", width: 1200, height: 630, alt: "officeTools" }],
+    images: [{ url: withBasePath("/og-default.svg"), width: 1200, height: 630, alt: "officeTools" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -54,8 +55,8 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
   },
   icons: {
-    icon: "/icons/icon.svg",
-    apple: "/icons/icon.svg",
+    icon: withBasePath("/icons/icon.svg"),
+    apple: withBasePath("/icons/icon.svg"),
   },
 };
 

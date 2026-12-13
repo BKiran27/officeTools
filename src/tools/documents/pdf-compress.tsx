@@ -10,6 +10,7 @@ import { Switch } from "@/components/ui/switch";
 import { DownloadButton, ResetButton } from "@/components/ui/action-buttons";
 import { useToast } from "@/components/providers/toast-provider";
 import { downloadBlob, formatBytes, stripFileExtension } from "@/lib/utils";
+import { withBasePath } from "@/lib/asset-path";
 
 export default function PdfCompressTool() {
   const { toast } = useToast();
@@ -44,7 +45,7 @@ export default function PdfCompressTool() {
         toast({ title: "PDF structurally optimized", variant: "success" });
       } else {
         const pdfjsLib = await import("pdfjs-dist");
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+        pdfjsLib.GlobalWorkerOptions.workerSrc = withBasePath("/pdf.worker.min.mjs");
         const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(rawBuf) }).promise;
         const outDoc = await PDFDocument.create();
 
