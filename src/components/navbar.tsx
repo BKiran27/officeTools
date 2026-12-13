@@ -112,11 +112,11 @@ export function Navbar() {
             {CATEGORIES.map((cat) => {
               const isOpen = openMenu === cat.id;
               return (
-                <div key={cat.id} className="flex items-center">
+                <div key={cat.id} className="flex shrink-0 items-center">
                   <Link
                     href={`/category/${cat.id}`}
                     onClick={() => setOpenMenu(null)}
-                    className="rounded-l-lg px-1.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+                    className="whitespace-nowrap rounded-l-lg px-1.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
                   >
                     {cat.shortName}
                   </Link>
@@ -159,11 +159,11 @@ export function Navbar() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open tool search (Ctrl+K)"
-              className="flex h-9 items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
+              className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Search tools</span>
-              <kbd className="hidden rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden xl:inline">Search tools</span>
+              <kbd className="hidden whitespace-nowrap rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
                 Ctrl K
               </kbd>
             </button>
