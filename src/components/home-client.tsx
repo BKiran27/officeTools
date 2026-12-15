@@ -111,27 +111,32 @@ export function HomeClient() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white dark:border-zinc-800/80 dark:bg-zinc-950">
+      <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white dark:border-white/[0.08] dark:bg-zinc-950">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-teal-50/70 via-transparent to-transparent dark:from-teal-950/25"
+          className="pointer-events-none absolute inset-x-0 top-0 h-88 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(20,184,166,0.14),transparent)]"
         />
-        <div className="relative mx-auto max-w-4xl px-4 pb-12 pt-10 text-center sm:px-6 sm:pt-14 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400">
-            officeTools
-          </p>
-          <h1 className="mx-auto mt-2 max-w-3xl text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+        <div className="relative mx-auto max-w-4xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pt-12 lg:px-8">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-500/25 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-800 dark:text-teal-300">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            <span>officeTools · {TOOLS.length} Local Browser Tools</span>
+          </div>
+
+          <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
             Free online tools that keep your files on your device
           </h1>
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
-            {TOOLS.length} tools for PDFs, images, audio &amp; video, text, spreadsheets, and everyday calculations.
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+            PDFs, images, audio &amp; video, text, spreadsheets, and everyday calculations.
             Processed in your browser, not uploaded. No sign-up.
           </p>
 
           {/* Live Search Combobox */}
-          <div className="mx-auto mt-7 max-w-2xl">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+          <div className="mx-auto mt-6 max-w-2xl">
+            <div className="group relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-teal-600 dark:group-focus-within:text-teal-400" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -141,11 +146,11 @@ export function HomeClient() {
                   setShowAllResults(false);
                 }}
                 aria-label="Search all tools"
-                placeholder="Search, e.g. compress pdf, resize photo, or json"
-                className="h-12 w-full rounded-xl border border-zinc-200 bg-white pl-11 pr-14 text-base text-zinc-900 shadow-sm transition-colors placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-teal-400"
+                placeholder={`Search ${TOOLS.length} tools — e.g. compress pdf, resize photo, or json`}
+                className="h-14 w-full rounded-2xl border border-zinc-200 bg-white pl-12 pr-14 text-base text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-600/15 dark:border-white/[0.1] dark:bg-zinc-900/95 dark:text-zinc-100 dark:shadow-[0_0_32px_rgba(20,184,166,0.06)] dark:focus:border-teal-400 dark:focus:ring-teal-400/15"
               />
               {!query && (
-                <kbd className="pointer-events-none absolute right-3.5 top-1/2 hidden -translate-y-1/2 rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800">
+                <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-400 sm:inline-block dark:border-white/10 dark:bg-zinc-800">
                   /
                 </kbd>
               )}
@@ -154,12 +159,31 @@ export function HomeClient() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
+
+            {/* Interactive Quick Filter Chips */}
+            {!isSearching && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+                {["PDF", "Image", "Audio", "JSON", "CSV", "Tax", "Invoice", "QR"].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => {
+                      setQuery(chip);
+                      setShowAllResults(false);
+                    }}
+                    className="rounded-full border border-zinc-200 bg-zinc-50/90 px-2.5 py-1 text-[11px] font-medium text-zinc-600 transition-colors hover:border-teal-500/40 hover:bg-teal-500/10 hover:text-teal-700 dark:border-white/[0.08] dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:text-teal-300 cursor-pointer"
+                  >
+                    #{chip}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Universal File Dropzone (Just like DoItJag) */}
             {!isSearching && (
@@ -315,22 +339,23 @@ export function HomeClient() {
           </section>
         ) : (
           <>
-            {/* Pinned & Recently Used */}
+            {/* Pinned & Recently Used (Compact Strip so Our Picks stays above the fold) */}
             {hydrated && favoriteTools.length > 0 && (
               <section aria-labelledby="favorites-heading">
-                <div className="mb-4 flex items-center gap-2">
+                <div className="mb-3 flex items-center gap-2">
                   <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
-                  <h2 id="favorites-heading" className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 id="favorites-heading" className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     Pinned favourites
                   </h2>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {favoriteTools.map((tool) => (
                     <ToolCard
                       key={`fav-${tool.slug}`}
                       tool={tool}
                       isFavorite={true}
                       onToggleFavorite={toggleFavorite}
+                      compact={true}
                     />
                   ))}
                 </div>
@@ -339,10 +364,10 @@ export function HomeClient() {
 
             {hydrated && recentTools.length > 0 && (
               <section aria-labelledby="recent-heading">
-                <div className="mb-4 flex items-center justify-between">
+                <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-teal-700 dark:text-teal-400" />
-                    <h2 id="recent-heading" className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                    <h2 id="recent-heading" className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                       Recently used
                     </h2>
                   </div>
@@ -354,13 +379,14 @@ export function HomeClient() {
                     Clear history
                   </button>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {recentTools.slice(0, 4).map((tool) => (
                     <ToolCard
                       key={`recent-${tool.slug}`}
                       tool={tool}
                       isFavorite={isFavorite(tool.slug)}
                       onToggleFavorite={toggleFavorite}
+                      compact={true}
                     />
                   ))}
                 </div>
@@ -385,7 +411,7 @@ export function HomeClient() {
                     <Link
                       key={tool.slug}
                       href={`/tools/${tool.slug}`}
-                      className="group flex flex-col items-center justify-center gap-2.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-5 text-center shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-600/40 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/90"
+                      className="card-elevate group flex flex-col items-center justify-center gap-2.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-5 text-center shadow-xs hover:border-teal-600/40 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-teal-400/40"
                     >
                       <div className={cn("flex h-11 w-11 items-center justify-center rounded-xl border transition-transform group-hover:scale-105", cat?.iconBoxClass)}>
                         <ToolIcon name={tool.icon} className="h-5 w-5" />
@@ -497,7 +523,7 @@ export function HomeClient() {
                     <div
                       key={category.id}
                       id={`category-${category.id}`}
-                      className="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-5 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/90"
+                      className="card-elevate flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-5 shadow-xs hover:border-zinc-300 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-white/[0.15]"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">

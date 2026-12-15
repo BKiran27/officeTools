@@ -144,7 +144,7 @@ export function Navbar() {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             {isOffline && (
               <span
                 title="Offline mode active — cached tools work without internet"
@@ -162,7 +162,7 @@ export function Navbar() {
               className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
             >
               <Search className="h-3.5 w-3.5 shrink-0" />
-              <span className="hidden xl:inline">Search tools</span>
+              <span className="hidden xl:inline">Search</span>
               <kbd className="hidden whitespace-nowrap rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400">
                 Ctrl K
               </kbd>
@@ -173,16 +173,15 @@ export function Navbar() {
               onClick={cycleTheme}
               aria-label={themeLabel}
               title={themeLabel}
-              className="flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
             >
               {theme === "system" ? (
-                <Monitor className="h-3.5 w-3.5" />
+                <Monitor className="h-4 w-4" />
               ) : theme === "light" ? (
-                <Sun className="h-3.5 w-3.5" />
+                <Sun className="h-4 w-4" />
               ) : (
-                <Moon className="h-3.5 w-3.5" />
+                <Moon className="h-4 w-4" />
               )}
-              <span className="hidden md:inline capitalize">{theme}</span>
             </button>
 
             <button

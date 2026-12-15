@@ -104,6 +104,17 @@ body {
   }
 }
 
+/* Subtle Linear/Vercel card surface sheen on hover */
+.card-elevate {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.card-elevate:hover {
+  transform: translateY(-2px);
+}
+
 /* Transparency checkerboard for image tools */
 .checkerboard-bg {
   background-color: #ffffff;
