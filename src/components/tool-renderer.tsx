@@ -19,6 +19,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "bulk-pdf-signature-checker": dynamic(() => import("@/tools/documents/bulk-pdf-signature-checker"), { loading }),
   "pdf-viewer": dynamic(() => import("@/tools/documents/pdf-viewer"), { loading }),
   "pdf-metadata": dynamic(() => import("@/tools/documents/pdf-metadata"), { loading }),
+  "pdf-page-numbers": dynamic(() => import("@/tools/documents/pdf-page-numbers"), { loading }),
+  "pdf-text-extractor": dynamic(() => import("@/tools/documents/pdf-text-extractor"), { loading }),
+  "csv-to-pdf": dynamic(() => import("@/tools/documents/csv-to-pdf"), { loading }),
   "pdf-to-images": dynamic(() => import("@/tools/documents/pdf-to-images"), { loading }),
   "images-to-pdf": dynamic(() => import("@/tools/documents/images-to-pdf"), { loading }),
   "docx-converter": dynamic(() => import("@/tools/documents/docx-converter"), { loading }),
@@ -33,16 +36,20 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "id-masker": dynamic(() => import("@/tools/images/id-masker"), { loading }),
   "image-convert": dynamic(() => import("@/tools/images/image-convert"), { loading }),
   "image-crop": dynamic(() => import("@/tools/images/image-crop"), { loading }),
+  "image-round-corners": dynamic(() => import("@/tools/images/image-round-corners"), { loading }),
   "image-filters": dynamic(() => import("@/tools/images/image-filters"), { loading }),
   "image-watermark": dynamic(() => import("@/tools/images/image-watermark"), { loading }),
   "exif-viewer-remover": dynamic(() => import("@/tools/images/exif-viewer-remover"), { loading }),
   "background-color-picker": dynamic(() => import("@/tools/images/background-color-picker"), { loading }),
+  "stl-obj-viewer": dynamic(() => import("@/tools/images/stl-obj-viewer"), { loading }),
 
   // Audio & Video
   "audio-trimmer": dynamic(() => import("@/tools/audio-video/audio-trimmer"), { loading }),
   "audio-merger": dynamic(() => import("@/tools/audio-video/audio-merger"), { loading }),
+  "audio-speed-changer": dynamic(() => import("@/tools/audio-video/audio-speed-changer"), { loading }),
   "audio-to-wav": dynamic(() => import("@/tools/audio-video/audio-to-wav"), { loading }),
   "video-frame-extractor": dynamic(() => import("@/tools/audio-video/video-frame-extractor"), { loading }),
+  "video-to-gif": dynamic(() => import("@/tools/audio-video/video-to-gif"), { loading }),
 
   // Text & Writing
   "word-counter": dynamic(() => import("@/tools/text/word-counter"), { loading }),
@@ -56,12 +63,15 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "text-extractor": dynamic(() => import("@/tools/text/text-extractor"), { loading }),
   "online-notepad": dynamic(() => import("@/tools/text/online-notepad"), { loading }),
   "text-to-speech": dynamic(() => import("@/tools/text/text-to-speech"), { loading }),
+  "speech-to-text": dynamic(() => import("@/tools/text/speech-to-text"), { loading }),
   "subtitle-converter": dynamic(() => import("@/tools/text/subtitle-converter"), { loading }),
   "lorem-ipsum": dynamic(() => import("@/tools/text/lorem-ipsum"), { loading }),
 
   // Developer
   "json-formatter": dynamic(() => import("@/tools/developer/json-formatter"), { loading }),
+  "sql-formatter": dynamic(() => import("@/tools/developer/sql-formatter"), { loading }),
   "xml-to-json": dynamic(() => import("@/tools/developer/xml-to-json"), { loading }),
+  "edi-hl7-viewer": dynamic(() => import("@/tools/developer/edi-hl7-viewer"), { loading }),
   base64: dynamic(() => import("@/tools/developer/base64"), { loading }),
   "url-encoder": dynamic(() => import("@/tools/developer/url-encoder"), { loading }),
   "html-entities": dynamic(() => import("@/tools/developer/html-entities"), { loading }),
@@ -82,11 +92,14 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "date-difference-calculator": dynamic(() => import("@/tools/calculators/date-difference-calculator"), { loading }),
   "loan-emi-calculator": dynamic(() => import("@/tools/calculators/loan-emi-calculator"), { loading }),
   "sip-calculator": dynamic(() => import("@/tools/calculators/sip-calculator"), { loading }),
+  "fd-rd-calculator": dynamic(() => import("@/tools/calculators/fd-rd-calculator"), { loading }),
   "gst-vat-calculator": dynamic(() => import("@/tools/calculators/gst-vat-calculator"), { loading }),
   "income-tax-regime-calculator": dynamic(() => import("@/tools/calculators/income-tax-regime-calculator"), { loading }),
   "discount-calculator": dynamic(() => import("@/tools/calculators/discount-calculator"), { loading }),
   "overtime-salary-calculator": dynamic(() => import("@/tools/calculators/overtime-salary-calculator"), { loading }),
   "cbm-calculator": dynamic(() => import("@/tools/calculators/cbm-calculator"), { loading }),
+  "three-d-print-calculator": dynamic(() => import("@/tools/calculators/three-d-print-calculator"), { loading }),
+  "concrete-volume-calculator": dynamic(() => import("@/tools/calculators/concrete-volume-calculator"), { loading }),
   "tip-splitter": dynamic(() => import("@/tools/calculators/tip-splitter"), { loading }),
 
   // Data & Spreadsheets
@@ -98,6 +111,7 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   // Generators
   "invoice-generator": dynamic(() => import("@/tools/generators/invoice-generator"), { loading }),
   "quotation-generator": dynamic(() => import("@/tools/generators/quotation-generator"), { loading }),
+  "business-letter-generator": dynamic(() => import("@/tools/generators/business-letter-generator"), { loading }),
   "checklist-generator": dynamic(() => import("@/tools/generators/checklist-generator"), { loading }),
   "qr-code-generator": dynamic(() => import("@/tools/generators/qr-code-generator"), { loading }),
   "barcode-generator": dynamic(() => import("@/tools/generators/barcode-generator"), { loading }),

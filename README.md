@@ -7,7 +7,7 @@ Zero file uploads · No sign-up · No ads · Offline PWA · Static export ready
 
 ## Highlights
 
-- **81 Working Client-Side Tools** across 8 categories (PDFs, Images, Audio & Video, Text, Developer, Calculators, Data & Spreadsheets, Generators)
+- **95 Working Client-Side Tools** across 8 categories (PDFs, Images & 3D, Audio & Video, Text & Speech, Developer, Calculators, Data & Spreadsheets, Generators)
 - **Privacy by Architecture**: Files, images, audio, and text stay in browser memory—nothing is ever uploaded
 - **Fast Global UX**: Grouped category mega-menus, `Cmd/Ctrl + K` command palette, `/` quick search, `?` shortcuts modal, universal file-type dropzone, pinned favourites, and recent history (`localStorage`)
 - **System / Light / Dark Theme**: Forest-tinted dark mode + crisp light mode, WCAG 2.1 AA accessible
@@ -15,18 +15,18 @@ Zero file uploads · No sign-up · No ads · Offline PWA · Static export ready
 
 ---
 
-## Categories (81 Tools)
+## Categories (95 Tools)
 
-| Category | Examples |
+| Category | Highlights |
 | --- | --- |
-| **Documents (14)** | PDF Merge, Split, Rotate, Organize Pages, Compress, Sign, Watermark, Signature Checker, Bulk Signature Audit, Metadata Editor, Viewer, PDF ↔ Images, DOCX → TXT/HTML, Markdown |
-| **Images (11)** | Compress (target KB), Resize, Exam Photo & Signature Resizer, Passport Print Sheet, ID/Aadhaar Masker, Format Converter, Crop, Filters & B&W, Watermark, EXIF Remover, Color Picker |
-| **Audio & Video (4)** | Audio Trimmer & Volume, Audio Merger, Audio → WAV, Video Frame & Thumbnail Extractor |
-| **Text & Writing (13)** | Word Counter, Reading Time, Case Converter, Dedupe, Sort, Find & Replace, Text Cleaner, Diff Checker, Email/URL/Phone Extractor, Online Notepad, Text to Speech, Subtitle SRT/VTT, Lorem Ipsum |
-| **Developer (14)** | JSON Formatter & Tree, XML ↔ JSON, Base64, URL & HTML Entities, UUID v4/v7, SHA-256/512 & HMAC, JWT Decoder, Unix Timestamp, Cron Explainer, Regex Tester, File Magic Bytes, SEO Meta & Robots, Color + WCAG |
-| **Calculators (12)** | Unit Converter, Percentage, Age, Date Difference, Loan/EMI + CSV, SIP & Compound, GST/VAT, Old vs New Tax Regime, Discount, Overtime & Salary, CBM Freight, Tip Splitter |
+| **Documents (19)** | PDF Merge, Split, Rotate, Organize Pages, Compress, Sign, Watermark, Page Numbers, Signature Checker, Bulk Signature Audit, Metadata Editor, Viewer, Text Extractor, CSV → PDF, PDF ↔ Images, DOCX → TXT/HTML, Markdown |
+| **Images & 3D (13)** | Compress (target KB), Resize, Exam Photo & Signature Resizer, Passport Print Sheet, ID/Aadhaar Masker, Format Converter, Crop, Rounded Corners/Circle Avatar, Filters & B&W, Watermark, EXIF Remover, Color Picker, 3D STL/OBJ Viewer |
+| **Audio & Video (6)** | Audio Trimmer & Volume, Audio Merger, Audio Speed Changer, Audio → WAV, Video Frame Extractor, Video → Animated GIF |
+| **Text & Speech (14)** | Word Counter, Reading Time, Case Converter, Dedupe, Sort, Find & Replace, Text Cleaner, Diff Checker, Email/URL/Phone Extractor, Online Notepad, Text to Speech, Speech to Text, Subtitle SRT/VTT, Lorem Ipsum |
+| **Developer (16)** | JSON Formatter & Tree, SQL Formatter, XML ↔ JSON, EDI/HL7 Viewer, Base64, URL & HTML Entities, UUID v4/v7, SHA-256/512 & HMAC, JWT Decoder, Unix Timestamp, Cron Explainer, Regex Tester + Cheat Sheet, File Magic Bytes, SEO Meta & Robots, Color + WCAG |
+| **Calculators (15)** | Unit Converter, Percentage, Age, Date Difference, Loan/EMI + CSV, SIP & Compound, FD & RD, GST/VAT, Old vs New Tax Regime, Discount, Overtime & Salary, CBM Freight, 3D Print Cost, Concrete Volume, Tip Splitter |
 | **Data (4)** | CSV → JSON, JSON → CSV (nested flatten), CSV Viewer & Sorter, Excel (`.xlsx`/`.xls`/`.ods`) → CSV/JSON |
-| **Generators (7)** | Invoice (Print/PDF), Quotation / PO / Receipt, Checklist, QR Code (PNG/SVG), Code 128 Barcode (PNG/SVG), Password & Passphrase, Random Number & List Picker |
+| **Generators (8)** | Invoice (Print/PDF), Quotation / PO / Receipt, Business & HR Letters, Checklist, QR Code (PNG/SVG), Code 128 Barcode (PNG/SVG), Password & Passphrase, Random Number & List Picker |
 
 ---
 

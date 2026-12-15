@@ -194,6 +194,24 @@ export default function RegexTesterTool() {
               </table>
             )}
           </div>
+
+          <details className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 text-xs dark:border-zinc-800 dark:bg-zinc-950/60">
+            <summary className="cursor-pointer font-semibold text-zinc-800 dark:text-zinc-200">
+              Regex Cheat Sheet
+            </summary>
+            <div className="mt-2.5 grid grid-cols-2 gap-1.5 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+              <span><code>\d</code> Digit (0–9)</span>
+              <span><code>\w</code> Word char</span>
+              <span><code>\s</code> Whitespace</span>
+              <span><code>.</code> Any char</span>
+              <span><code>^ / $</code> Start / End</span>
+              <span><code>\b</code> Word boundary</span>
+              <span><code>+ / * / ?</code> 1+ / 0+ / 0-1</span>
+              <span><code>{`{m,n}`}</code> Between m &amp; n</span>
+              <span><code>(abc)</code> Capture group</span>
+              <span><code>(?:abc)</code> Non-capturing</span>
+            </div>
+          </details>
         </div>
       </ToolPanel>
     </ToolGrid>

@@ -82,6 +82,16 @@ import {
   Grid2X2,
   Combine,
   Tags,
+  Hash,
+  Box,
+  Circle,
+  Gauge,
+  Mic,
+  Database,
+  Mail,
+  Printer,
+  HardHat,
+  PiggyBank,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -167,6 +177,16 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   Grid2X2,
   Combine,
   Tags,
+  Hash,
+  Box,
+  Circle,
+  Gauge,
+  Mic,
+  Database,
+  Mail,
+  Printer,
+  HardHat,
+  PiggyBank,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

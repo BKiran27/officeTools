@@ -78,6 +78,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/editorial-policy"
+                  className="text-zinc-600 transition-colors hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
+                >
+                  Editorial policy
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/privacy"
                   className="text-zinc-600 transition-colors hover:text-teal-700 dark:text-zinc-400 dark:hover:text-teal-400"
                 >
