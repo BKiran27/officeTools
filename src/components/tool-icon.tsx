@@ -92,6 +92,9 @@ import {
   Printer,
   HardHat,
   PiggyBank,
+  Columns2,
+  Network,
+  Wifi,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -187,6 +190,9 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   Printer,
   HardHat,
   PiggyBank,
+  Columns2,
+  Network,
+  Wifi,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

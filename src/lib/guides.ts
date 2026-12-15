@@ -150,6 +150,120 @@ export const GUIDES: GuideItem[] = [
       },
     ],
   },
+  {
+    slug: "redact-pdf-properly",
+    title: "How to redact a PDF properly (and why black boxes are not enough)",
+    summary:
+      "Drawing a black shape in a PDF viewer hides text visually while leaving copyable characters intact underneath. Learn how real flattening removes sensitive IDs permanently.",
+    readTime: "4 min read",
+    category: "Documents & Privacy",
+    relatedTools: ["redact-pdf", "id-masker", "pdf-metadata"],
+    sections: [
+      {
+        heading: "1. Why vector overlays fail redaction checks",
+        body: [
+          "If someone places an opaque black annotation rectangle over an Aadhaar number, PAN, salary figure, or client address without removing underlying text streams, anyone can still Ctrl+A copy or extract the hidden strings with one command.",
+        ],
+      },
+      {
+        heading: "2. Flattening affected pages into pixels",
+        body: [
+          "Our PDF Redactor auto-detects Aadhaar numbers, PANs, emails, phone numbers, or custom search phrases, masks those exact coordinates cleanly, and rasterizes the redacted pages at 200 DPI into a flat PDF so zero hidden text remains underneath.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "gst-invoice-numbering-rules",
+    title: "How to number GST invoices cleanly under Rule 46(b)",
+    summary:
+      "Format consecutive, unique, 16-character invoice numbers cleanly across financial years, and learn when CGST + SGST vs IGST applies.",
+    readTime: "4 min read",
+    category: "Invoices & Business",
+    relatedTools: ["invoice-generator", "quotation-generator", "gst-vat-calculator"],
+    sections: [
+      {
+        heading: "Keep numbers within 16 characters",
+        body: [
+          "Under CGST Rule 46(b), an invoice serial number cannot exceed 16 characters, may contain letters, digits, hyphens (-), and slashes (/), and must remain unique for a financial year (e.g., 26-27/INV/0042).",
+        ],
+      },
+      {
+        heading: "Intra-state vs Inter-state supply",
+        body: [
+          "Same state of supplier and recipient uses equal CGST + SGST halves. Inter-state, export, or SEZ supplies apply combined IGST. Switch seamlessly inside our Invoice Generator.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "old-vs-new-tax-regime-comparison",
+    title: "Old vs New tax regime: when deductions beat lower slab rates",
+    summary:
+      "Compare Section 80C, 80D, HRA, and Home Loan interest against the streamlined New Regime standard deduction.",
+    readTime: "5 min read",
+    category: "Tax & Payroll",
+    relatedTools: ["income-tax-regime-calculator", "salary-gratuity-calculator", "ppf-nps-ssy-calculator"],
+    sections: [
+      {
+        heading: "Rule of thumb breakeven points",
+        body: [
+          "The New Tax Regime offers lower slab rates with fewer paperwork requirements and an enhanced standard deduction for salaried taxpayers. However, taxpayers claiming large HRA exemptions, full 80C + 80D limits, and Section 24(b) home loan interest can still come out ahead under the Old Regime.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-ppf-interest-is-calculated",
+    title: "How PPF interest works (and why depositing before the 5th matters)",
+    summary:
+      "Public Provident Fund interest compounds annually but is calculated monthly on the lowest balance between the 5th and the last day of each month.",
+    readTime: "3 min read",
+    category: "Investments & Savings",
+    relatedTools: ["ppf-nps-ssy-calculator", "fd-rd-calculator", "sip-calculator"],
+    sections: [
+      {
+        heading: "The 5th-of-the-month rule",
+        body: [
+          "PPF earns interest for a month only on the minimum balance held between the close of the 5th day and the end of that month. Depositing on April 6 instead of April 4 forfeits a full month of interest on that contribution.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "volumetric-weight-and-cbm-explained",
+    title: "Volumetric weight vs actual weight: CBM freight & courier sizing",
+    summary:
+      "Why bulky, light parcels are billed on dimensional weight — and how 5000 vs 6000 courier divisors and cubic meters (CBM) are computed.",
+    readTime: "4 min read",
+    category: "Freight & Logistics",
+    relatedTools: ["cbm-calculator", "unit-converter", "profit-margin-breakeven-calculator"],
+    sections: [
+      {
+        heading: "Chargeable weight = max(actual weight, volumetric weight)",
+        body: [
+          "Air couriers multiply L × W × H (in cm) and divide by 5000 (express) or 6000 (standard air cargo). Sea LCL consolidations bill on CBM (m³) or metric tonnes, whichever is higher.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "verify-digital-signature-on-pdfs",
+    title: "How to fix 'Signature Not Verified' on official PDFs locally",
+    summary:
+      "Inspect PKCS#7 / CMS digital signatures inside e-Aadhaar, Form 16, GST certificates, or court orders offline and unlock password-protected official PDFs.",
+    readTime: "4 min read",
+    category: "Documents",
+    relatedTools: ["pdf-signature-inspector", "bulk-pdf-signature-checker", "indian-pdf-password-finder"],
+    sections: [
+      {
+        heading: "Checking embedded CMS bytes locally",
+        body: [
+          "Drop one document into the PDF Signature Inspector or audit up to 50 PDFs at once in the Bulk PDF Signature Checker. Need the password formula for TRACES, Protean e-PAN, or UIDAI e-Aadhaar? Check our Indian PDF Password Finder.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideItem | undefined {

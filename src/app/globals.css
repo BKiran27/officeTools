@@ -135,3 +135,15 @@ body {
     linear-gradient(45deg, transparent 75%, #27272a 75%),
     linear-gradient(-45deg, transparent 75%, #27272a 75%);
 }
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+  }
+}

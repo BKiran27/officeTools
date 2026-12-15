@@ -29,12 +29,13 @@ import { GUIDES } from "@/lib/guides";
 import { ToolCard } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { useToolPreferences } from "@/hooks/use-tool-preferences";
+import { savePendingFile } from "@/lib/file-handoff";
 import { cn, formatBytes } from "@/lib/utils";
 
 export function HomeClient() {
   const [query, setQuery] = useState("");
   const [showAllResults, setShowAllResults] = useState(false);
-  const [droppedFile, setDroppedFile] = useState<{ name: string; size: number } | null>(null);
+  const [droppedFile, setDroppedFile] = useState<{ file: File; name: string; size: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -103,7 +104,8 @@ export function HomeClient() {
   const handleUniversalDrop = (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const f = files[0];
-    setDroppedFile({ name: f.name, size: f.size });
+    setDroppedFile({ file: f, name: f.name, size: f.size });
+    void savePendingFile(f);
   };
 
   const isSearching = query.trim().length > 0;
@@ -249,7 +251,8 @@ export function HomeClient() {
                         {fileMatches.map((tool) => (
                           <Link
                             key={tool.slug}
-                            href={`/tools/${tool.slug}`}
+                            href={`/tools/${tool.slug}?handoff=1`}
+                            onClick={() => void savePendingFile(droppedFile.file)}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-teal-600/50 hover:text-teal-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-teal-400"
                           >
                             <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />

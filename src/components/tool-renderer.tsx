@@ -27,6 +27,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "docx-converter": dynamic(() => import("@/tools/documents/docx-converter"), { loading }),
   "markdown-to-html": dynamic(() => import("@/tools/documents/markdown-to-html"), { loading }),
   "markdown-preview": dynamic(() => import("@/tools/documents/markdown-preview"), { loading }),
+  "redact-pdf": dynamic(() => import("@/tools/documents/redact-pdf"), { loading }),
+  "indian-pdf-password-finder": dynamic(() => import("@/tools/documents/indian-pdf-password-finder"), { loading }),
+  "pdf-compare": dynamic(() => import("@/tools/documents/pdf-compare"), { loading }),
 
   // Images
   "image-compress": dynamic(() => import("@/tools/images/image-compress"), { loading }),
@@ -42,6 +45,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "exif-viewer-remover": dynamic(() => import("@/tools/images/exif-viewer-remover"), { loading }),
   "background-color-picker": dynamic(() => import("@/tools/images/background-color-picker"), { loading }),
   "stl-obj-viewer": dynamic(() => import("@/tools/images/stl-obj-viewer"), { loading }),
+  "compare-images": dynamic(() => import("@/tools/images/compare-images"), { loading }),
+  "favicon-generator": dynamic(() => import("@/tools/images/favicon-generator"), { loading }),
+  "photo-collage-maker": dynamic(() => import("@/tools/images/photo-collage-maker"), { loading }),
 
   // Audio & Video
   "audio-trimmer": dynamic(() => import("@/tools/audio-video/audio-trimmer"), { loading }),
@@ -84,6 +90,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "file-type-checker": dynamic(() => import("@/tools/developer/file-type-checker"), { loading }),
   "seo-meta-generator": dynamic(() => import("@/tools/developer/seo-meta-generator"), { loading }),
   "color-converter": dynamic(() => import("@/tools/developer/color-converter"), { loading }),
+  "yaml-json-converter": dynamic(() => import("@/tools/developer/yaml-json-converter"), { loading }),
+  "ipv4-subnet-calculator": dynamic(() => import("@/tools/developer/ipv4-subnet-calculator"), { loading }),
+  "css-gradient-shadow-generator": dynamic(() => import("@/tools/developer/css-gradient-shadow-generator"), { loading }),
 
   // Calculators & Converters
   "unit-converter": dynamic(() => import("@/tools/calculators/unit-converter"), { loading }),
@@ -101,6 +110,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "three-d-print-calculator": dynamic(() => import("@/tools/calculators/three-d-print-calculator"), { loading }),
   "concrete-volume-calculator": dynamic(() => import("@/tools/calculators/concrete-volume-calculator"), { loading }),
   "tip-splitter": dynamic(() => import("@/tools/calculators/tip-splitter"), { loading }),
+  "ppf-nps-ssy-calculator": dynamic(() => import("@/tools/calculators/ppf-nps-ssy-calculator"), { loading }),
+  "salary-gratuity-calculator": dynamic(() => import("@/tools/calculators/salary-gratuity-calculator"), { loading }),
+  "profit-margin-breakeven-calculator": dynamic(() => import("@/tools/calculators/profit-margin-breakeven-calculator"), { loading }),
 
   // Data & Spreadsheets
   "csv-to-json": dynamic(() => import("@/tools/data/csv-to-json"), { loading }),
@@ -117,6 +129,9 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "barcode-generator": dynamic(() => import("@/tools/generators/barcode-generator"), { loading }),
   "password-generator": dynamic(() => import("@/tools/generators/password-generator"), { loading }),
   "random-number-picker": dynamic(() => import("@/tools/generators/random-number-picker"), { loading }),
+  "wifi-vcard-qr-generator": dynamic(() => import("@/tools/generators/wifi-vcard-qr-generator"), { loading }),
+  "receipt-voucher-generator": dynamic(() => import("@/tools/generators/receipt-voucher-generator"), { loading }),
+  "privacy-terms-policy-generator": dynamic(() => import("@/tools/generators/privacy-terms-policy-generator"), { loading }),
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {

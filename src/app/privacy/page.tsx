@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck, Cpu, HardDrive, EyeOff } from "lucide-react";
+import { StorageInspectorPanel } from "@/components/storage-inspector";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -93,6 +94,16 @@ export default function PrivacyPage() {
             DevTools, or switch your device to Airplane Mode and run any tool. Everything continues
             working cleanly.
           </p>
+        </section>
+
+        <section className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/80">
+          <h2 className="mb-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+            5. Manage Your Local Browser Data
+          </h2>
+          <p className="mb-4 text-xs text-zinc-600 dark:text-zinc-400">
+            Inspect exact usage on this device and erase individual items or reset everything in one click.
+          </p>
+          <StorageInspectorPanel />
         </section>
       </article>
 

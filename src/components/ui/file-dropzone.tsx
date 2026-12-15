@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useId, useRef, useState } from "react";
-import { UploadCloud, AlertCircle } from "lucide-react";
+import React, { useEffect, useId, useRef, useState } from "react";
+import { UploadCloud, AlertCircle, CheckCircle2 } from "lucide-react";
+import { consumePendingFile } from "@/lib/file-handoff";
 import { cn, formatBytes } from "@/lib/utils";
 
 interface FileDropzoneProps {
@@ -13,6 +14,22 @@ interface FileDropzoneProps {
   helperText?: string;
   disabled?: boolean;
   className?: string;
+}
+
+function fileMatchesAccept(file: File, accept?: string): boolean {
+  if (!accept) return true;
+  const acceptedTokens = accept
+    .split(",")
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
+  if (acceptedTokens.length === 0) return true;
+  const ext = `.${file.name.split(".").pop()?.toLowerCase() || ""}`;
+  const mime = file.type.toLowerCase();
+  return acceptedTokens.some((token) => {
+    if (token.startsWith(".")) return ext === token;
+    if (token.endsWith("/*")) return mime.startsWith(token.slice(0, -1));
+    return mime === token;
+  });
 }
 
 export function FileDropzone({
@@ -27,21 +44,45 @@ export function FileDropzone({
 }: FileDropzoneProps) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
+  const onFilesRef = useRef(onFilesSelected);
+  onFilesRef.current = onFilesSelected;
+
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [handoffNotice, setHandoffNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (disabled || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("handoff") !== "1") return;
+
+    let active = true;
+    void (async () => {
+      const pending = await consumePendingFile();
+      if (!active || !pending) return;
+      if (pending.size > maxSizeBytes) {
+        setError(`"${pending.name}" exceeds ${formatBytes(maxSizeBytes)} limit.`);
+        return;
+      }
+      if (!fileMatchesAccept(pending, accept)) {
+        setError(`"${pending.name}" is not a supported file type for this tool.`);
+        return;
+      }
+      setHandoffNotice(`Loaded "${pending.name}" (${formatBytes(pending.size)}) from Home Drop Box`);
+      onFilesRef.current([pending]);
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [accept, disabled, maxSizeBytes]);
 
   const validateAndEmit = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
     setError(null);
+    setHandoffNotice(null);
 
     const files = Array.from(fileList);
-    const acceptedTokens = accept
-      ? accept
-          .split(",")
-          .map((t) => t.trim().toLowerCase())
-          .filter(Boolean)
-      : [];
-
     const valid: File[] = [];
     const errors: string[] = [];
 
@@ -50,22 +91,10 @@ export function FileDropzone({
         errors.push(`"${file.name}" exceeds ${formatBytes(maxSizeBytes)} limit.`);
         continue;
       }
-
-      if (acceptedTokens.length > 0) {
-        const ext = `.${file.name.split(".").pop()?.toLowerCase() || ""}`;
-        const mime = file.type.toLowerCase();
-        const matches = acceptedTokens.some((token) => {
-          if (token.startsWith(".")) return ext === token;
-          if (token.endsWith("/*")) return mime.startsWith(token.slice(0, -1));
-          return mime === token;
-        });
-
-        if (!matches) {
-          errors.push(`"${file.name}" is not a supported file type.`);
-          continue;
-        }
+      if (!fileMatchesAccept(file, accept)) {
+        errors.push(`"${file.name}" is not a supported file type.`);
+        continue;
       }
-
       valid.push(file);
     }
 
@@ -118,17 +147,24 @@ export function FileDropzone({
           <UploadCloud className="h-6 w-6" aria-hidden="true" />
         </div>
         <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</p>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          {helperText || `Processed 100% locally · Max ${formatBytes(maxSizeBytes, 0)} per file`}
-        </p>
+        {helperText && (
+          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{helperText}</p>
+        )}
       </label>
+
+      {handoffNotice && (
+        <div className="mt-2.5 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{handoffNotice}</span>
+        </div>
+      )}
 
       {error && (
         <div
           role="alert"
-          className="mt-2.5 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300"
+          className="mt-2.5 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" />
+          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}

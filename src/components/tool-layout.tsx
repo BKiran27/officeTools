@@ -14,6 +14,7 @@ import {
   PanelRight,
   Share2,
   Check,
+  Printer,
 } from "lucide-react";
 import {
   ToolMeta,
@@ -179,6 +180,18 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
             {copiedLink ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
             <span>{copiedLink ? "Link copied" : "Share"}</span>
           </button>
+
+          {(tool.category === "calculators-converters" || tool.category === "generators") && (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              aria-label="Print result"
+              className="no-print inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Print</span>
+            </button>
+          )}
 
           <button
             type="button"
