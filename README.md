@@ -11,9 +11,6 @@ Everything runs directly inside your browser tab. No sign-up. No ads. Works offl
   <a href="https://officetools-app.pages.dev/">
     <img src="https://img.shields.io/badge/Live_Site-officetools--app.pages.dev-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live on Cloudflare Pages" />
   </a>
-  <a href="https://bkiran27.github.io/officeTools/">
-    <img src="https://img.shields.io/badge/Mirror-GitHub_Pages-0f766e?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages Mirror" />
-  </a>
 </p>
 
 <p>
@@ -36,7 +33,6 @@ Everything runs directly inside your browser tab. No sign-up. No ads. Works offl
 | Platform | URL | Deployment | Cost |
 | --- | --- | --- | --- |
 | **Cloudflare Pages** *(Primary)* | **[officetools-app.pages.dev](https://officetools-app.pages.dev/)** | Auto-deploys on every push to `main` | **$0** |
-| **GitHub Pages** *(Mirror)* | **[bkiran27.github.io/officeTools](https://bkiran27.github.io/officeTools/)** | Automated via [deploy.yml](.github/workflows/deploy.yml) | **$0** |
 
 ---
 
@@ -158,7 +154,6 @@ npm run build      # Export all 254 static pages into ./out
 | Host | Build Command | Output Dir | Env Vars |
 | --- | --- | --- | --- |
 | **Cloudflare Pages** *(Primary)* | `NEXT_PUBLIC_BASE_PATH="" npm run build` | `out` | `NEXT_PUBLIC_BASE_PATH=""` |
-| **GitHub Pages** *(Mirror)* | Automatic via [.github/workflows/deploy.yml](.github/workflows/deploy.yml) | `out` | `NEXT_PUBLIC_BASE_PATH=/officeTools` |
 | **Vercel** | Preconfigured in [vercel.json](vercel.json) | `out` | — |
 | **Netlify** | Preconfigured in [netlify.toml](netlify.toml) | `out` | — |
 
