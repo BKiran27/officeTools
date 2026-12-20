@@ -9,8 +9,9 @@ Zero file uploads · No sign-up · No ads · Offline PWA · Static export ready
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Static_Export-0f766e?style=flat-square&logo=github)](https://bkiran27.github.io/officeTools/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-Static_Assets-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://officetools.basavakiran27.workers.dev/)
 
-[Live Site (GitHub Pages)](https://bkiran27.github.io/officeTools/) · [Report Bug](https://github.com/BKiran27/officeTools/issues) · [Request Tool](https://github.com/BKiran27/officeTools/issues)
+[Live Site (Cloudflare)](https://officetools.basavakiran27.workers.dev/) · [Live Site (GitHub Pages)](https://bkiran27.github.io/officeTools/) · [Report Bug](https://github.com/BKiran27/officeTools/issues) · [Request Tool](https://github.com/BKiran27/officeTools/issues)
 
 </div>
 
@@ -132,7 +133,19 @@ npm run build     # Static HTML/JS export into ./out
 
 `officeTools` is configured with `output: "export"` and `trailingSlash: true` in [next.config.ts](next.config.ts), generating pure static assets in `out/`.
 
-### Option 1: GitHub Pages (Automated via GitHub Actions)
+### Option 1: Cloudflare Workers Static Assets ($0 Free Plan)
+
+Deployed live at **`https://officetools.basavakiran27.workers.dev/`** as a zero-cost, assets-only Worker (zero compute usage, free SSL/HTTPS):
+
+```bash
+# Build root-path static export and deploy with the official cf CLI
+NEXT_PUBLIC_BASE_PATH="" npm run build
+cf deploy ./out
+```
+
+*(On Windows PowerShell: `$env:NEXT_PUBLIC_BASE_PATH=""; npm.cmd run build; cf.cmd deploy ./out`)*
+
+### Option 2: GitHub Pages (Automated via GitHub Actions)
 
 The repository includes [.github/workflows/deploy.yml](.github/workflows/deploy.yml), which automatically builds with `NEXT_PUBLIC_BASE_PATH=/officeTools` and deploys `./out` on every push to `main`.
 
@@ -142,7 +155,7 @@ The repository includes [.github/workflows/deploy.yml](.github/workflows/deploy.
 3. Re-run the latest workflow (or push a commit to `main`) — your site will go live at:  
    **`https://bkiran27.github.io/officeTools/`**
 
-### Option 2: Vercel / Netlify
+### Option 3: Vercel / Netlify
 
 - **Vercel:** Import repo directly (`vercel.json` is preconfigured for `./out`).
 - **Netlify:** Connect repo (`netlify.toml` publishes `./out` with `npm run build`).
