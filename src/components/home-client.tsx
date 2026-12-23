@@ -428,6 +428,127 @@ export function HomeClient() {
               </div>
             </section>
 
+            {/* Office Productivity Hub (6 Focused Workspaces) */}
+            <section aria-labelledby="office-hub-heading">
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 id="office-hub-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                    Office Productivity Hub
+                  </h2>
+                  <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    Everyday workflows organized by department — processed 100% locally in your browser.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  {
+                    id: "documents",
+                    title: "Documents & PDFs",
+                    desc: "Merge, compress, redact IDs, compare revisions, and inspect signatures.",
+                    links: [
+                      ["pdf-merge", "PDF Merge"],
+                      ["redact-pdf", "PDF Redactor"],
+                      ["pdf-compare", "Compare PDFs"],
+                    ],
+                  },
+                  {
+                    id: "data-spreadsheets",
+                    title: "Excel & Spreadsheets",
+                    desc: "Formulas, data cleaner, sheet merger, diff reports, charts, and pivots.",
+                    links: [
+                      ["excel-formula-generator", "Formula Generator"],
+                      ["excel-data-cleaner", "Data Cleaner"],
+                      ["pivot-table-helper", "Pivot Helper"],
+                    ],
+                  },
+                  {
+                    id: "generators",
+                    title: "Business Operations",
+                    desc: "GST invoices, proposals, challans, expenses, budgets, and org charts.",
+                    links: [
+                      ["invoice-generator", "Invoice Generator"],
+                      ["expense-tracker", "Expense Tracker"],
+                      ["delivery-challan-generator", "Delivery Challan"],
+                    ],
+                  },
+                  {
+                    id: "hr-employee",
+                    title: "HR & Employees",
+                    desc: "ID badges, payslips, attendance, leave balance, shifts, and appraisals.",
+                    links: [
+                      ["employee-id-card-generator", "ID Card Generator"],
+                      ["payslip-generator", "Payslip Generator"],
+                      ["shift-schedule-generator", "Shift Scheduler"],
+                    ],
+                  },
+                  {
+                    id: "meetings-teams",
+                    title: "Meetings & Teams",
+                    desc: "Agendas, MOM (DOCX/PDF), Gantt timelines, RACI, tasks, and Pomodoro.",
+                    links: [
+                      ["meeting-minutes-generator", "Meeting Minutes"],
+                      ["project-timeline-maker", "Gantt Timeline"],
+                      ["raci-matrix-generator", "RACI Matrix"],
+                    ],
+                  },
+                  {
+                    id: "communication",
+                    title: "Email & Communication",
+                    desc: "HTML signatures, ICS invites, memos, notices, and email templates.",
+                    links: [
+                      ["email-signature-generator", "Email Signature"],
+                      ["meeting-invitation-generator", "ICS Invite"],
+                      ["internal-memo-generator", "Internal Memo"],
+                    ],
+                  },
+                ].map((hub) => {
+                  const cat = getCategoryById(hub.id as Parameters<typeof getCategoryById>[0]);
+                  const count = getToolsByCategory(hub.id as Parameters<typeof getToolsByCategory>[0]).length;
+                  return (
+                    <div
+                      key={hub.id}
+                      className="card-elevate flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-4 shadow-xs dark:border-white/[0.08] dark:bg-zinc-900/80"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <div className={cn("flex h-9 w-9 items-center justify-center rounded-lg border", cat?.iconBoxClass)}>
+                              <ToolIcon name={cat?.icon || "Sparkles"} className="h-4.5 w-4.5" />
+                            </div>
+                            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{hub.title}</h3>
+                          </div>
+                          <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+                            {count}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">{hub.desc}</p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {hub.links.map(([slug, label]) => (
+                            <Link
+                              key={slug}
+                              href={`/tools/${slug}`}
+                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-teal-500/40 hover:text-teal-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-teal-300"
+                            >
+                              {label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                      <Link
+                        href={`/category/${hub.id}`}
+                        className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                      >
+                        <span>Explore {count} tools</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* Spotlight Card (Official Documents, Signatures, Tax & Business) */}
             <section
               aria-labelledby="spotlight-docs-heading"

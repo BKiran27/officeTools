@@ -109,7 +109,7 @@ export function Navbar() {
 
           {/* Desktop Category Mega-Menu Bar */}
           <nav aria-label="Tool categories" className="hidden items-center gap-0.5 lg:flex">
-            {CATEGORIES.map((cat) => {
+            {CATEGORIES.slice(0, 8).map((cat) => {
               const isOpen = openMenu === cat.id;
               return (
                 <div key={cat.id} className="flex shrink-0 items-center">
@@ -135,12 +135,18 @@ export function Navbar() {
                 </div>
               );
             })}
-            <Link
-              href="/guides"
-              className="rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === "hr-employee" ? null : "hr-employee")}
+              aria-expanded={openMenu === "hr-employee" || openMenu === "meetings-teams" || openMenu === "communication"}
+              className={cn(
+                "whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-950/50 cursor-pointer",
+                (openMenu === "hr-employee" || openMenu === "meetings-teams" || openMenu === "communication") &&
+                  "bg-teal-50 dark:bg-teal-950/50"
+              )}
             >
-              Guides
-            </Link>
+              Office Hub ▾
+            </button>
           </nav>
 
           {/* Right Controls */}
@@ -219,6 +225,37 @@ export function Navbar() {
         {openMenu && activeCategory && (
           <div className="hidden border-t border-zinc-200 bg-white shadow-xl lg:block dark:border-zinc-800 dark:bg-zinc-950">
             <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+              {(openMenu === "hr-employee" || openMenu === "meetings-teams" || openMenu === "communication") && (
+                <div className="mb-4 flex flex-wrap items-center gap-2 border-b border-zinc-100 pb-3 dark:border-zinc-800">
+                  {(["hr-employee", "meetings-teams", "communication"] as const).map((hubId) => {
+                    const hubCat = CATEGORIES.find((c) => c.id === hubId);
+                    if (!hubCat) return null;
+                    const active = openMenu === hubId;
+                    return (
+                      <button
+                        key={hubId}
+                        type="button"
+                        onClick={() => setOpenMenu(hubId)}
+                        className={cn(
+                          "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                          active
+                            ? "border-teal-600 bg-teal-50 text-teal-800 dark:border-teal-400 dark:bg-teal-950/50 dark:text-teal-200"
+                            : "border-zinc-200 text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                        )}
+                      >
+                        {hubCat.name}
+                      </button>
+                    );
+                  })}
+                  <Link
+                    href="/guides"
+                    onClick={() => setOpenMenu(null)}
+                    className="ml-auto rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                  >
+                    12 Practical Guides →
+                  </Link>
+                </div>
+              )}
               <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
                 <div className="flex items-center gap-2.5">
                   <div className={cn("flex h-8 w-8 items-center justify-center rounded-lg border", activeCategory.iconBoxClass)}>

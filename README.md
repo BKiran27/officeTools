@@ -2,9 +2,9 @@
 
 # officeTools
 
-### **110 free, fast office & productivity tools — 100% client-side, zero uploads.**
+### **167 free, fast office & productivity tools — 100% client-side, zero uploads.**
 
-PDFs, images, audio & video, text, developer utilities, spreadsheets, calculators, and business generators.  
+PDFs, Excel & spreadsheets, HR & payroll, meetings & Gantt timelines, business ops, email templates, images, audio/video, text, and developer utilities.  
 Everything runs directly inside your browser tab. No sign-up. No ads. Works offline.
 
 <p>
@@ -14,7 +14,7 @@ Everything runs directly inside your browser tab. No sign-up. No ads. Works offl
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Tools-110_Client--Side-14b8a6?style=flat-square" alt="110 Client-Side Tools" />
+  <img src="https://img.shields.io/badge/Tools-167_Client--Side-14b8a6?style=flat-square" alt="167 Client-Side Tools" />
   <img src="https://img.shields.io/badge/Next.js-15_App_Router-000000?style=flat-square&logo=nextdotjs" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
@@ -66,18 +66,21 @@ flowchart LR
 
 ---
 
-## Complete Tool Catalog (110 Tools)
+## Complete Tool Catalog (167 Tools Across 11 Categories)
 
 | Category | Count | Highlights |
 | --- | :---: | --- |
 | **Documents & PDFs** | **22** | Merge, Split, Rotate, Organize, Compress, Redact (Aadhaar/PAN/Email), Compare, Sign, Watermark, Page Numbers, Metadata, Signature Checker & Bulk Audit, Indian PDF Password Finder (14 formats), DOCX, Markdown |
+| **Excel & Spreadsheets** | **18** | Formula Generator & Library, Data Cleaner, Workbook Comparison, Sheet Merger, Excel → PDF/JSON, JSON → Excel, Column Splitter/Merger, Bulk Find & Replace, Formatter, Mock Data Generator, CSV Chart Visualizer (SVG), Pivot Table Helper, CSV ↔ JSON/Viewer |
+| **HR & Employees** | **12** | Employee ID Card (Front/Back), Payslip Generator, Attendance Recovery Calculator, Leave Balance, Rotating Shift Scheduler, Work Experience, Notice Period / Buyout, Onboarding Checklist, Interview Scorecard, Performance Appraisal, HR Database Template, Working Days |
+| **Meetings & Teams** | **12** | Meeting Agenda, Meeting Minutes (**real DOCX**/PDF/MD), Action Item Tracker, Project Gantt Timeline, Work Hours Timecard, Deadline Calculator, Kanban Task Board, Decision Matrix, RACI Matrix, RAG Status Report, Team Randomizer, Pomodoro Timer |
+| **Business & Generators** | **21** | GST Invoices (Saved Profile, Logo, CGST/SGST/IGST), Quotation, Rent (HRA) & Payment Receipts, Expense Tracker, Budget Planner, Cash Flow Runway, Business Card (vCard QR), Org Chart Maker, Business Proposal, Purchase Requisition, Delivery Challan (Rule 55), Work Order, Payment Reminder, QR / Wi-Fi / vCard / UPI, Barcode, Password, Random Picker |
+| **Email & Communication** | **9** | HTML Email Signature, Professional Email, Follow-up Email, Meeting Invite (**`.ics`** export), Business Announcement, Internal Memo, Printable Office Notice, Thank You Email, Apology Email |
 | **Images & 3D** | **16** | Compress (Target KB), Resize, Crop, Round Corners, Exam Photo & Signature Resizer, Passport Photo Print Sheet, ID Masker, Format Converter, Filters, Watermark, Compare Images Slider, Photo Collage, EXIF Remover, Favicon/ICO Pack, 3D STL/OBJ Viewer |
 | **Audio & Video** | **6** | Audio Trimmer & Volume, Audio Merger, Speed Changer, Audio → 16-bit WAV, Video Frame Extractor, Video → Animated GIF |
 | **Text & Speech** | **14** | Word Counter, Reading Time, Case Converter, Dedupe, Sort, Find & Replace, Text Cleaner, Diff Checker, Email/URL/Phone Extractor, Online Notepad, Text to Speech, Speech to Text, Subtitle SRT ↔ VTT, Lorem Ipsum |
 | **Developer** | **19** | JSON Formatter & Tree, SQL Formatter, XML ↔ JSON, YAML ↔ JSON, EDI/HL7 Viewer, Regex Tester + Cheat Sheet, Base64, URL & HTML Entities, UUID v4/v7, SHA-256/512 & HMAC, JWT Decoder, Unix Timestamp, Cron Explainer, IPv4 Subnet/CIDR, File Magic Bytes, SEO Meta & Robots, Color + WCAG, CSS Gradient & Shadow Studio |
 | **Calculators & Converters** | **18** | Loan/EMI + CSV, SIP & Compound, FD & RD, PPF/SSY/NSC/EPF/NPS, GST/VAT, Old vs New Tax Regime, In-Hand Salary & Gratuity, Margin/Break-Even/ROI, Discount, Overtime, Unit Converter, Percentage, Age, Date Difference, CBM Freight, 3D Print Cost, Concrete Volume, Tip Splitter |
-| **Data & Spreadsheets** | **4** | CSV → JSON, JSON → CSV (nested flatten), CSV Viewer & Sorter, Excel (`.xlsx`/`.xls`/`.ods`) → CSV/JSON |
-| **Business, QR & Policy** | **11** | Invoice (Saved Profile, Logo, CGST/SGST & IGST, lakh/crore), Quotation/PO, Rent (HRA) & Payment Receipts / Credit & Debit Notes, Business & HR Letters, Privacy/Terms/Cookie Policy (DPDP & GDPR), Checklist, QR Code, Wi-Fi / vCard / UPI QR, Code 128 Barcode, Password & Passphrase, Random Picker |
 
 <details>
 <summary><strong>Expand full list by category</strong></summary>
