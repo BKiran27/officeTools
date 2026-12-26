@@ -10,11 +10,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", type = "button", ...props }, ref) => {
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
       primary:
-        "bg-teal-700 text-white hover:bg-teal-800 active:bg-teal-900 dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400 shadow-xs",
+        "bg-zinc-900 text-white hover:bg-zinc-800 active:scale-[0.985] dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400 shadow-xs",
       secondary:
-        "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700",
+        "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-zinc-200/80 dark:hover:bg-zinc-800",
       outline:
-        "border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:hover:border-zinc-700",
+        "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]",
       ghost:
         "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50",
       danger:

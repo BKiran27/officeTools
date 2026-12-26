@@ -24,7 +24,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="no-print fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-zinc-200/90 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-md lg:hidden dark:border-white/[0.08] dark:bg-zinc-950/95"
+      className="no-print fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-[var(--border-subtle)] bg-white/90 px-2 pb-[env(safe-area-inset-bottom)] pt-1.5 backdrop-blur-md lg:hidden dark:bg-[#0c0e10]/90"
     >
       {items.map((item) => {
         const Icon = item.icon;

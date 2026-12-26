@@ -123,10 +123,10 @@ export function FileDropzone({
           validateAndEmit(e.dataTransfer.files);
         }}
         className={cn(
-          "group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-all duration-150",
-          "border-zinc-300 bg-zinc-50/70 hover:border-teal-600 hover:bg-teal-50/40",
-          "dark:border-zinc-700 dark:bg-zinc-900/50 dark:hover:border-teal-400 dark:hover:bg-teal-950/20",
-          isDragging && "border-teal-600 bg-teal-50/70 dark:border-teal-400 dark:bg-teal-950/30",
+          "group flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-9 text-center transition-all duration-200",
+          "border-[var(--border-strong)] bg-[var(--bg-page)]/80 hover:border-teal-600/70 hover:bg-teal-50/40",
+          "dark:hover:border-teal-400/70 dark:hover:bg-teal-950/20",
+          isDragging && "scale-[1.01] border-teal-600 bg-teal-50/70 shadow-sm dark:border-teal-400 dark:bg-teal-950/30",
           disabled && "pointer-events-none opacity-60"
         )}
       >
@@ -143,13 +143,16 @@ export function FileDropzone({
             e.target.value = "";
           }}
         />
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-200 bg-white text-teal-700 shadow-xs transition-transform duration-150 group-hover:-translate-y-0.5 dark:border-zinc-700 dark:bg-zinc-800 dark:text-teal-400">
-          <UploadCloud className="h-6 w-6" aria-hidden="true" />
+        <div className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-teal-700 shadow-xs transition-transform duration-200 group-hover:-translate-y-0.5 dark:text-teal-400">
+          <UploadCloud className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{label}</p>
+        <p className="text-sm font-medium text-[var(--text-primary)]">{label}</p>
         {helperText && (
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{helperText}</p>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">{helperText}</p>
         )}
+        <span className="mt-3 inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+          Stays in browser memory · Never uploaded
+        </span>
       </label>
 
       {handoffNotice && (
