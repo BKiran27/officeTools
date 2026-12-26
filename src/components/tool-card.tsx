@@ -26,7 +26,7 @@ export function ToolCard({
 
   if (compact) {
     return (
-      <div className="card-elevate group relative flex items-center gap-3 rounded-xl border border-zinc-200/90 bg-white px-3.5 py-3 shadow-xs hover:border-teal-600/40 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-teal-400/40">
+      <div className="card-elevate group relative flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 hover:border-teal-600/40 dark:hover:border-teal-400/40">
         <div
           className={cn(
             "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-transform group-hover:scale-105",
@@ -70,7 +70,7 @@ export function ToolCard({
   }
 
   return (
-    <div className="card-elevate group relative flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-5 shadow-xs hover:border-teal-600/40 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-teal-400/40">
+    <div className="card-elevate group relative flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4.5 hover:border-teal-600/40 dark:hover:border-teal-400/40">
       <div>
         <div className="mb-3 flex items-start justify-between gap-2">
           <Link

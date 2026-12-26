@@ -4,41 +4,95 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Search,
-  ShieldCheck,
-  UserX,
-  UploadCloud,
   ArrowRight,
-  Star,
-  History,
-  X,
-  Cpu,
+  ArrowUpRight,
+  UploadCloud,
+  Sparkles,
+  Workflow,
+  LayoutDashboard,
+  ShieldCheck,
   WifiOff,
-  BookOpen,
+  UserX,
+  Star,
+  Clock,
+  X,
+  LayoutGrid,
+  List,
+  GraduationCap,
+  Cpu,
+  Briefcase,
+  Code2,
+  ChevronDown,
+  Zap,
+  Lock,
 } from "lucide-react";
 import {
   CATEGORIES,
+  CategoryId,
   OUR_PICK_SLUGS,
   TOOLS,
   getCategoryById,
-  getSubcategoriesForCategory,
   getToolBySlug,
   getToolsByCategory,
   matchToolsForFile,
 } from "@/lib/tools-registry";
-import { GUIDES } from "@/lib/guides";
 import { ToolCard } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { useToolPreferences } from "@/hooks/use-tool-preferences";
 import { savePendingFile } from "@/lib/file-handoff";
 import { cn, formatBytes } from "@/lib/utils";
 
+type PreviewTab = "search" | "drop" | "recent";
+type ViewMode = "grid" | "list";
+
+const FAQ_ITEMS = [
+  {
+    q: "Are my files ever uploaded to a server?",
+    a: "No. All PDF, image, audio, spreadsheet, and calculator operations run locally inside your browser tab using Web APIs and client-side libraries (pdf-lib, PDF.js, SheetJS, Canvas, Web Crypto). You can verify this in DevTools or Airplane Mode.",
+  },
+  {
+    q: "Do I need an account or subscription?",
+    a: "Never. All 184 tools, Smart File Engine, Workflow Studio, and Personal Workspace are 100% free with zero sign-up and no ads.",
+  },
+  {
+    q: "Does officeTools work offline?",
+    a: "Yes. Install officeTools as a PWA (desktop or mobile) and previously visited pages and tools continue functioning offline using cached local assets.",
+  },
+  {
+    q: "Where are my pinned tools, notes, and workflows stored?",
+    a: "Everything personal — favourites, recent tools, scratchpad notes, timetables, flashcards, and custom workflows — stays solely in your browser's localStorage/IndexedDB. You can export or wipe it anytime in /workspace or /privacy.",
+  },
+  {
+    q: "How is AI Studio handled?",
+    a: "Because officeTools is hosted on zero-cost static edge infrastructure with zero hidden API keys, it never runs fake AI responses or uploads private documents silently. All tools shown here are genuinely working client-side utilities.",
+  },
+];
+
+const QUICK_INTENTS = [
+  { label: "Compress PDF", query: "pdf compress" },
+  { label: "Screenshot", query: "screenshot" },
+  { label: "CGPA", query: "cgpa" },
+  { label: "Logic Gates", query: "logic gate" },
+  { label: "Invoice", query: "invoice" },
+  { label: "JSON → TS", query: "typescript" },
+  { label: "Excel Cleaner", query: "excel clean" },
+];
+
 export function HomeClient() {
-  const [query, setQuery] = useState("");
-  const [showAllResults, setShowAllResults] = useState(false);
+  const [previewTab, setPreviewTab] = useState<PreviewTab>("search");
+  const [heroQuery, setHeroQuery] = useState("");
+  const [discoverQuery, setDiscoverQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<CategoryId | "all">("all");
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [showAllDiscover, setShowAllDiscover] = useState(false);
+
   const [droppedFile, setDroppedFile] = useState<{ file: File; name: string; size: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
+  const heroInputRef = useRef<HTMLInputElement>(null);
+
+  const { recentSlugs, favoriteSlugs, hydrated, toggleFavorite, isFavorite, clearRecent } =
+    useToolPreferences();
 
   useEffect(() => {
     const onSlash = (e: KeyboardEvent) => {
@@ -51,33 +105,54 @@ export function HomeClient() {
       if (isEditing) return;
       if (e.key === "/" && !e.metaKey && !e.ctrlKey) {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        setPreviewTab("search");
+        setTimeout(() => heroInputRef.current?.focus(), 0);
       }
     };
     window.addEventListener("keydown", onSlash);
     return () => window.removeEventListener("keydown", onSlash);
   }, []);
 
-  const { recentSlugs, favoriteSlugs, hydrated, toggleFavorite, isFavorite, clearRecent } =
-    useToolPreferences();
+  const heroMatches = useMemo(() => {
+    const q = heroQuery.trim().toLowerCase();
+    if (!q) {
+      return [
+        "pdf-merge",
+        "screenshot-studio",
+        "cgpa-sgpa-calculator",
+        "logic-gate-simulator",
+        "invoice-generator",
+        "json-to-typescript",
+      ]
+        .map((s) => getToolBySlug(s))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t));
+    }
+    return TOOLS.filter((t) => {
+      const cat = getCategoryById(t.category);
+      return `${t.name} ${t.description} ${t.subcategory} ${t.keywords.join(" ")} ${cat?.name || ""}`
+        .toLowerCase()
+        .includes(q);
+    }).slice(0, 6);
+  }, [heroQuery]);
 
-  const searchMatches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return TOOLS.filter((tool) => {
-      const cat = getCategoryById(tool.category);
-      return `${tool.name} ${tool.description} ${tool.subcategory} ${tool.keywords.join(" ")} ${cat?.name || ""}`
+  const discoverMatches = useMemo(() => {
+    const q = discoverQuery.trim().toLowerCase();
+    return TOOLS.filter((t) => {
+      if (activeCategory !== "all" && t.category !== activeCategory) return false;
+      if (!q) return true;
+      const cat = getCategoryById(t.category);
+      return `${t.name} ${t.description} ${t.subcategory} ${t.keywords.join(" ")} ${cat?.name || ""}`
         .toLowerCase()
         .includes(q);
     });
-  }, [query]);
+  }, [activeCategory, discoverQuery]);
 
   const fileMatches = useMemo(() => {
     if (!droppedFile) return [];
-    return matchToolsForFile(droppedFile.name);
+    return matchToolsForFile(droppedFile.name).slice(0, 6);
   }, [droppedFile]);
 
-  const ourPicks = useMemo(
+  const popularTools = useMemo(
     () =>
       OUR_PICK_SLUGS.map((s) => getToolBySlug(s)).filter(
         (t): t is NonNullable<typeof t> => Boolean(t)
@@ -101,715 +176,719 @@ export function HomeClient() {
     [recentSlugs]
   );
 
-  const handleUniversalDrop = (files: FileList | null) => {
+  const studentTools = useMemo(() => getToolsByCategory("student-hub").slice(0, 4), []);
+  const engineeringTools = useMemo(() => getToolsByCategory("engineering-lab").slice(0, 4), []);
+
+  const handleDrop = (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const f = files[0];
     setDroppedFile({ file: f, name: f.name, size: f.size });
+    setPreviewTab("drop");
     void savePendingFile(f);
   };
 
-  const isSearching = query.trim().length > 0;
+  const visibleDiscover = showAllDiscover ? discoverMatches : discoverMatches.slice(0, 12);
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-zinc-200/80 bg-white dark:border-white/[0.08] dark:bg-zinc-950">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-88 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(20,184,166,0.14),transparent)]"
-        />
-        <div className="relative mx-auto max-w-4xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pt-12 lg:px-8">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-500/25 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-800 dark:text-teal-300">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>officeTools · {TOOLS.length} Local Browser Tools</span>
-          </div>
-
-          <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
-            Free online tools that keep your files on your device
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
-            PDFs, images, audio &amp; video, text, spreadsheets, and everyday calculations.
-            Processed in your browser, not uploaded. No sign-up.
-          </p>
-
-          {/* Live Search Combobox */}
-          <div className="mx-auto mt-6 max-w-2xl">
-            <div className="group relative">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-teal-600 dark:group-focus-within:text-teal-400" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setShowAllResults(false);
-                }}
-                aria-label="Search all tools"
-                placeholder={`Search ${TOOLS.length} tools — e.g. compress pdf, resize photo, or json`}
-                className="h-14 w-full rounded-2xl border border-zinc-200 bg-white pl-12 pr-14 text-base text-zinc-900 shadow-sm transition-all placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-600/15 dark:border-white/[0.1] dark:bg-zinc-900/95 dark:text-zinc-100 dark:shadow-[0_0_32px_rgba(20,184,166,0.06)] dark:focus:border-teal-400 dark:focus:ring-teal-400/15"
-              />
-              {!query && (
-                <kbd className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-400 sm:inline-block dark:border-white/10 dark:bg-zinc-800">
-                  /
-                </kbd>
-              )}
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+    <div className="min-w-0">
+      {/* =================================================================
+          01. HERO — Editorial Precision + Live Interactive Workspace Preview
+          ================================================================= */}
+      <section className="hero-surface-grid relative border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span>{TOOLS.length} Local Browser Tools · Zero Uploads</span>
             </div>
 
-            {/* Interactive Quick Filter Chips */}
-            {!isSearching && (
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-                {["PDF", "Image", "Audio", "JSON", "CSV", "Tax", "Invoice", "QR"].map((chip) => (
+            <h1 className="text-balance text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              Everything you need.{" "}
+              <span className="text-teal-700 dark:text-teal-400">One workspace.</span>
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              Powerful tools for documents, productivity, creativity, engineering and everyday work. All in one place.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#discover"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white shadow-xs transition-all hover:bg-zinc-800 dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400"
+              >
+                Explore Tools
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/workspace"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+              >
+                <LayoutDashboard className="h-4 w-4 text-[var(--text-muted)]" />
+                Open Workspace
+              </Link>
+            </div>
+          </div>
+
+          {/* Interactive Product Preview Frame (real working search, drop router, recents) */}
+          <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-page)] shadow-[var(--shadow-elevated)]">
+            {/* Desktop Window Chrome */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                <span className="ml-2 font-mono text-[11px] text-[var(--text-muted)]">
+                  officeTools · interactive preview
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1 rounded-lg bg-[var(--bg-subtle)] p-0.5">
+                {(
+                  [
+                    ["search", "Quick Search", Search],
+                    ["drop", "Smart File Drop", UploadCloud],
+                    ["recent", "Recent & Pins", Clock],
+                  ] as const
+                ).map(([id, label, Icon]) => (
                   <button
-                    key={chip}
+                    key={id}
                     type="button"
-                    onClick={() => {
-                      setQuery(chip);
-                      setShowAllResults(false);
-                    }}
-                    className="rounded-full border border-zinc-200 bg-zinc-50/90 px-2.5 py-1 text-[11px] font-medium text-zinc-600 transition-colors hover:border-teal-500/40 hover:bg-teal-500/10 hover:text-teal-700 dark:border-white/[0.08] dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:text-teal-300 cursor-pointer"
+                    onClick={() => setPreviewTab(id)}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                      previewTab === id
+                        ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    )}
                   >
-                    #{chip}
+                    <Icon className="h-3 w-3" />
+                    <span className="hidden sm:inline">{label}</span>
                   </button>
                 ))}
               </div>
-            )}
+            </div>
 
-            {/* Universal File Dropzone (Just like DoItJag) */}
-            {!isSearching && (
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setIsDragging(false);
-                  handleUniversalDrop(e.dataTransfer.files);
-                }}
-                className={cn(
-                  "mt-3.5 rounded-xl border border-dashed px-4 py-3 text-center transition-colors",
-                  isDragging
-                    ? "border-teal-600 bg-teal-50/70 dark:border-teal-400 dark:bg-teal-950/30"
-                    : "border-zinc-300 bg-zinc-50/70 dark:border-zinc-800 dark:bg-zinc-900/50"
-                )}
-              >
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  className="sr-only"
-                  onChange={(e) => {
-                    handleUniversalDrop(e.target.files);
-                    e.target.value = "";
-                  }}
-                />
-                <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                  <UploadCloud className="h-4 w-4 text-teal-700 dark:text-teal-400" />
-                  <span>Drop any file here to see which tools can open it, or</span>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="font-semibold text-teal-700 underline hover:text-teal-800 dark:text-teal-400 cursor-pointer"
-                  >
-                    choose a file
-                  </button>
-                </div>
-
-                {droppedFile && (
-                  <div className="mt-3 border-t border-zinc-200 pt-3 text-left dark:border-zinc-800">
-                    <div className="mb-2 flex items-center justify-between text-xs">
-                      <span className="font-medium text-zinc-800 dark:text-zinc-200">
-                        Matching tools for <code className="font-mono">{droppedFile.name}</code> ({formatBytes(droppedFile.size)}):
-                      </span>
+            {/* Preview Body */}
+            <div className="p-4 sm:p-5">
+              {previewTab === "search" && (
+                <div className="space-y-4">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <input
+                      ref={heroInputRef}
+                      type="search"
+                      value={heroQuery}
+                      onChange={(e) => setHeroQuery(e.target.value)}
+                      placeholder={`Try "compress pdf", "cgpa", "screenshot", or "logic gate"…`}
+                      aria-label="Quick search tools inside preview"
+                      className="h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-10 pr-16 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/15 dark:focus:border-teal-400"
+                    />
+                    {heroQuery ? (
                       <button
                         type="button"
-                        onClick={() => setDroppedFile(null)}
-                        className="text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+                        onClick={() => setHeroQuery("")}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                        aria-label="Clear quick search"
                       >
-                        Clear
+                        <X className="h-3.5 w-3.5" />
                       </button>
-                    </div>
-                    {fileMatches.length === 0 ? (
-                      <p className="text-xs text-zinc-500">
-                        No specialized tool matched this extension directly—try Hash Generator or Base64 Encoder.
-                      </p>
                     ) : (
-                      <div className="flex flex-wrap gap-2">
-                        {fileMatches.map((tool) => (
-                          <Link
-                            key={tool.slug}
-                            href={`/tools/${tool.slug}?handoff=1`}
-                            onClick={() => void savePendingFile(droppedFile.file)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-teal-600/50 hover:text-teal-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-teal-400"
-                          >
-                            <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" />
-                            <span>{tool.name}</span>
-                          </Link>
-                        ))}
-                      </div>
+                      <kbd className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
+                        /
+                      </kbd>
                     )}
                   </div>
-                )}
-              </div>
-            )}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {QUICK_INTENTS.map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setHeroQuery(item.query)}
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-teal-500/50 hover:text-teal-700 dark:hover:text-teal-300 cursor-pointer"
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {heroMatches.length === 0 ? (
+                      <p className="col-span-full py-6 text-center text-sm text-[var(--text-muted)]">
+                        No matching tools found for &ldquo;{heroQuery}&rdquo;.
+                      </p>
+                    ) : (
+                      heroMatches.map((tool) => {
+                        const cat = getCategoryById(tool.category);
+                        return (
+                          <Link
+                            key={tool.slug}
+                            href={`/tools/${tool.slug}`}
+                            className="group flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 transition-all hover:border-teal-600/40 hover:shadow-xs dark:hover:border-teal-400/40"
+                          >
+                            <span
+                              className={cn(
+                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border",
+                                cat?.iconBoxClass || "border-[var(--border-subtle)] bg-[var(--bg-subtle)]"
+                              )}
+                            >
+                              <ToolIcon name={tool.icon} className="h-4 w-4" />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="flex items-center justify-between gap-1 text-[13px] font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                                <span className="truncate">{tool.name}</span>
+                                <ArrowUpRight className="h-3 w-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                              </p>
+                              <p className="mt-0.5 truncate text-[11px] text-[var(--text-muted)]">
+                                {cat?.shortName} · {tool.subcategory}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {previewTab === "drop" && (
+                <div className="space-y-4">
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setIsDragging(true);
+                    }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDragging(false);
+                      handleDrop(e.dataTransfer.files);
+                    }}
+                    className={cn(
+                      "flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-8 text-center transition-colors",
+                      isDragging
+                        ? "border-teal-500 bg-teal-50/70 dark:bg-teal-950/30"
+                        : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
+                    )}
+                  >
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      className="hidden"
+                      onChange={(e) => handleDrop(e.target.files)}
+                    />
+                    <UploadCloud className="h-7 w-7 text-teal-600 dark:text-teal-400" />
+                    <p className="mt-2.5 text-sm font-medium text-[var(--text-primary)]">
+                      {droppedFile
+                        ? `${droppedFile.name} (${formatBytes(droppedFile.size)})`
+                        : "Drop any PDF, image, Excel, CSV, or audio file"}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Stays 100% in browser memory. We identify the format and route you directly to matching tools.
+                    </p>
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-zinc-800 dark:bg-teal-500 dark:text-zinc-950 cursor-pointer"
+                      >
+                        Choose File
+                      </button>
+                      <Link
+                        href="/smart-file"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                      >
+                        Full Smart File Engine →
+                      </Link>
+                    </div>
+                  </div>
+
+                  {droppedFile && fileMatches.length > 0 && (
+                    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {fileMatches.map((tool) => (
+                        <Link
+                          key={tool.slug}
+                          href={`/tools/${tool.slug}?handoff=1`}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium hover:border-teal-500/50"
+                        >
+                          <span className="truncate">{tool.name}</span>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {previewTab === "recent" && (
+                <div className="space-y-4">
+                  {hydrated && (favoriteTools.length > 0 || recentTools.length > 0) ? (
+                    <>
+                      {favoriteTools.length > 0 && (
+                        <div>
+                          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                            <Star className="h-3 w-3 text-amber-500" /> Pinned Favourites
+                          </p>
+                          <div className="grid gap-2 sm:grid-cols-3">
+                            {favoriteTools.slice(0, 6).map((t) => (
+                              <ToolCard
+                                key={t.slug}
+                                tool={t}
+                                compact
+                                isFavorite
+                                onToggleFavorite={toggleFavorite}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {recentTools.length > 0 && (
+                        <div>
+                          <div className="mb-2 flex items-center justify-between">
+                            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                              <Clock className="h-3 w-3 text-teal-600" /> Recently Used
+                            </p>
+                            <button
+                              type="button"
+                              onClick={clearRecent}
+                              className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              Clear
+                            </button>
+                          </div>
+                          <div className="grid gap-2 sm:grid-cols-3">
+                            {recentTools.slice(0, 6).map((t) => (
+                              <ToolCard
+                                key={t.slug}
+                                tool={t}
+                                compact
+                                isFavorite={isFavorite(t.slug)}
+                                onToggleFavorite={toggleFavorite}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-10 text-center">
+                      <Clock className="h-6 w-6 text-[var(--text-muted)]" />
+                      <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
+                        Your personal workspace starts here
+                      </p>
+                      <p className="mt-1 max-w-md text-xs text-[var(--text-muted)]">
+                        Tools you open or star automatically appear here and inside{" "}
+                        <Link href="/workspace" className="font-medium text-teal-700 underline dark:text-teal-400">
+                          My Workspace
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
-        {/* Live Search Results Mode */}
-        {isSearching ? (
-          <section aria-label="Search results">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                {searchMatches.length} {searchMatches.length === 1 ? "tool" : "tools"} for &ldquo;{query}&rdquo;
+      {/* =================================================================
+          02. POPULAR TOOLS (Asymmetric Layout)
+          ================================================================= */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+              Popular tools
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Fast, zero-upload utilities used most across the workspace.
+            </p>
+          </div>
+          <a
+            href="#discover"
+            className="hidden items-center gap-1 text-xs font-medium text-teal-700 hover:underline sm:inline-flex dark:text-teal-400"
+          >
+            Browse all {TOOLS.length} <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {popularTools.map((tool) => (
+            <ToolCard
+              key={tool.slug}
+              tool={tool}
+              isFavorite={isFavorite(tool.slug)}
+              onToggleFavorite={toggleFavorite}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* =================================================================
+          03. DISCOVER & FILTER (Grid / Compact List Toggle)
+          ================================================================= */}
+      <section
+        id="discover"
+        className="scroll-mt-16 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                Discover tools
               </h2>
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400 cursor-pointer"
-              >
-                Clear search
-              </button>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Filter across {TOOLS.length} tools and {CATEGORIES.length} studios. Switch between grid and compact list.
+              </p>
             </div>
 
-            {searchMatches.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-14 text-center dark:border-zinc-800 dark:bg-zinc-900/50">
-                <p className="text-base font-medium text-zinc-900 dark:text-zinc-100">
-                  No tools matched &ldquo;{query}&rdquo;
-                </p>
-                <p className="mt-1 text-sm text-zinc-500">
-                  Try searching for PDF, image, audio, JSON, Excel, QR, or invoice.
-                </p>
+            <div className="flex items-center gap-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                <input
+                  type="search"
+                  value={discoverQuery}
+                  onChange={(e) => {
+                    setDiscoverQuery(e.target.value);
+                    setShowAllDiscover(false);
+                  }}
+                  placeholder="Filter tools…"
+                  aria-label="Filter discovery tools"
+                  className="h-8 w-44 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] pl-8 pr-2.5 text-xs focus:border-teal-600 focus:outline-none sm:w-56"
+                />
               </div>
-            ) : (
-              <>
-                <div className="grid gap-3 md:grid-cols-2">
-                  {(showAllResults ? searchMatches : searchMatches.slice(0, 20)).map((tool) => {
-                    const cat = getCategoryById(tool.category);
-                    return (
-                      <Link
-                        key={tool.slug}
-                        href={`/tools/${tool.slug}`}
-                        className="group flex items-start gap-3.5 rounded-xl border border-zinc-200 bg-white p-4 transition-all hover:border-teal-600/40 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90"
-                      >
-                        <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border", cat?.iconBoxClass)}>
-                          <ToolIcon name={tool.icon} className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <h3 className="truncate text-sm font-semibold text-zinc-900 group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                              {tool.name}
-                            </h3>
-                            <span className="shrink-0 text-[11px] text-zinc-400">
-                              {cat?.shortName} › {tool.subcategory}
-                            </span>
-                          </div>
-                          <p className="mt-1 line-clamp-1 text-xs text-zinc-600 dark:text-zinc-400">
-                            {tool.description}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-                {searchMatches.length > 20 && !showAllResults && (
-                  <div className="mt-5 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setShowAllResults(true)}
-                      className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-800 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 cursor-pointer"
-                    >
-                      Show all {searchMatches.length} tools
-                    </button>
-                  </div>
+              <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("grid")}
+                  aria-label="Grid view"
+                  className={cn(
+                    "rounded-md p-1.5 transition-colors cursor-pointer",
+                    viewMode === "grid"
+                      ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                      : "text-[var(--text-muted)]"
+                  )}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("list")}
+                  aria-label="Compact list view"
+                  className={cn(
+                    "rounded-md p-1.5 transition-colors cursor-pointer",
+                    viewMode === "list"
+                      ? "bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs"
+                      : "text-[var(--text-muted)]"
+                  )}
+                >
+                  <List className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Horizontal Category Filter Pills */}
+          <div className="mb-6 flex gap-1.5 overflow-x-auto pb-1">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("all");
+                setShowAllDiscover(false);
+              }}
+              className={cn(
+                "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
+                activeCategory === "all"
+                  ? "border-zinc-900 bg-zinc-900 text-white dark:border-teal-500 dark:bg-teal-500 dark:text-zinc-950"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              )}
+            >
+              All ({TOOLS.length})
+            </button>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setShowAllDiscover(false);
+                }}
+                className={cn(
+                  "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
+                  activeCategory === cat.id
+                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-teal-500 dark:bg-teal-500 dark:text-zinc-950"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 )}
-              </>
-            )}
-          </section>
-        ) : (
-          <>
-            {/* Pinned & Recently Used (Compact Strip so Our Picks stays above the fold) */}
-            {hydrated && favoriteTools.length > 0 && (
-              <section aria-labelledby="favorites-heading">
-                <div className="mb-3 flex items-center gap-2">
-                  <Star className="h-4 w-4 fill-amber-400 text-amber-500" />
-                  <h2 id="favorites-heading" className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    Pinned favourites
-                  </h2>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {favoriteTools.map((tool) => (
-                    <ToolCard
-                      key={`fav-${tool.slug}`}
-                      tool={tool}
-                      isFavorite={true}
-                      onToggleFavorite={toggleFavorite}
-                      compact={true}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {hydrated && recentTools.length > 0 && (
-              <section aria-labelledby="recent-heading">
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <History className="h-4 w-4 text-teal-700 dark:text-teal-400" />
-                    <h2 id="recent-heading" className="text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                      Recently used
-                    </h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={clearRecent}
-                    className="text-xs font-medium text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer"
-                  >
-                    Clear history
-                  </button>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {recentTools.slice(0, 4).map((tool) => (
-                    <ToolCard
-                      key={`recent-${tool.slug}`}
-                      tool={tool}
-                      isFavorite={isFavorite(tool.slug)}
-                      onToggleFavorite={toggleFavorite}
-                      compact={true}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Our Picks 4x2 Quick Grid */}
-            <section aria-labelledby="our-picks-heading">
-              <div className="mb-4 flex flex-wrap items-baseline gap-2.5">
-                <h2 id="our-picks-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                  Our picks
-                </h2>
-                <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Chosen by us, not by usage data
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {ourPicks.map((tool) => {
-                  const cat = getCategoryById(tool.category);
-                  return (
-                    <Link
-                      key={tool.slug}
-                      href={`/tools/${tool.slug}`}
-                      className="card-elevate group flex flex-col items-center justify-center gap-2.5 rounded-xl border border-zinc-200/90 bg-white px-4 py-5 text-center shadow-xs hover:border-teal-600/40 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-teal-400/40"
-                    >
-                      <div className={cn("flex h-11 w-11 items-center justify-center rounded-xl border transition-transform group-hover:scale-105", cat?.iconBoxClass)}>
-                        <ToolIcon name={tool.icon} className="h-5 w-5" />
-                      </div>
-                      <span className="text-sm font-medium text-zinc-900 group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                        {tool.name}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Office Productivity Hub (6 Focused Workspaces) */}
-            <section aria-labelledby="office-hub-heading">
-              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h2 id="office-hub-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                    Office Productivity Hub
-                  </h2>
-                  <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                    Everyday workflows organized by department — processed 100% locally in your browser.
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {[
-                  {
-                    id: "documents",
-                    title: "Documents & PDFs",
-                    desc: "Merge, compress, redact IDs, compare revisions, and inspect signatures.",
-                    links: [
-                      ["pdf-merge", "PDF Merge"],
-                      ["redact-pdf", "PDF Redactor"],
-                      ["pdf-compare", "Compare PDFs"],
-                    ],
-                  },
-                  {
-                    id: "data-spreadsheets",
-                    title: "Excel & Spreadsheets",
-                    desc: "Formulas, data cleaner, sheet merger, diff reports, charts, and pivots.",
-                    links: [
-                      ["excel-formula-generator", "Formula Generator"],
-                      ["excel-data-cleaner", "Data Cleaner"],
-                      ["pivot-table-helper", "Pivot Helper"],
-                    ],
-                  },
-                  {
-                    id: "generators",
-                    title: "Business Operations",
-                    desc: "GST invoices, proposals, challans, expenses, budgets, and org charts.",
-                    links: [
-                      ["invoice-generator", "Invoice Generator"],
-                      ["expense-tracker", "Expense Tracker"],
-                      ["delivery-challan-generator", "Delivery Challan"],
-                    ],
-                  },
-                  {
-                    id: "hr-employee",
-                    title: "HR & Employees",
-                    desc: "ID badges, payslips, attendance, leave balance, shifts, and appraisals.",
-                    links: [
-                      ["employee-id-card-generator", "ID Card Generator"],
-                      ["payslip-generator", "Payslip Generator"],
-                      ["shift-schedule-generator", "Shift Scheduler"],
-                    ],
-                  },
-                  {
-                    id: "meetings-teams",
-                    title: "Meetings & Teams",
-                    desc: "Agendas, MOM (DOCX/PDF), Gantt timelines, RACI, tasks, and Pomodoro.",
-                    links: [
-                      ["meeting-minutes-generator", "Meeting Minutes"],
-                      ["project-timeline-maker", "Gantt Timeline"],
-                      ["raci-matrix-generator", "RACI Matrix"],
-                    ],
-                  },
-                  {
-                    id: "communication",
-                    title: "Email & Communication",
-                    desc: "HTML signatures, ICS invites, memos, notices, and email templates.",
-                    links: [
-                      ["email-signature-generator", "Email Signature"],
-                      ["meeting-invitation-generator", "ICS Invite"],
-                      ["internal-memo-generator", "Internal Memo"],
-                    ],
-                  },
-                ].map((hub) => {
-                  const cat = getCategoryById(hub.id as Parameters<typeof getCategoryById>[0]);
-                  const count = getToolsByCategory(hub.id as Parameters<typeof getToolsByCategory>[0]).length;
-                  return (
-                    <div
-                      key={hub.id}
-                      className="card-elevate flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-4 shadow-xs dark:border-white/[0.08] dark:bg-zinc-900/80"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
-                            <div className={cn("flex h-9 w-9 items-center justify-center rounded-lg border", cat?.iconBoxClass)}>
-                              <ToolIcon name={cat?.icon || "Sparkles"} className="h-4.5 w-4.5" />
-                            </div>
-                            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{hub.title}</h3>
-                          </div>
-                          <span className="rounded-full bg-zinc-100 px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                            {count}
-                          </span>
-                        </div>
-                        <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">{hub.desc}</p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {hub.links.map(([slug, label]) => (
-                            <Link
-                              key={slug}
-                              href={`/tools/${slug}`}
-                              className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-700 transition-colors hover:border-teal-500/40 hover:text-teal-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:text-teal-300"
-                            >
-                              {label}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                      <Link
-                        href={`/category/${hub.id}`}
-                        className="mt-3.5 inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
-                      >
-                        <span>Explore {count} tools</span>
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Spotlight Card (Official Documents, Signatures, Tax & Business) */}
-            <section
-              aria-labelledby="spotlight-docs-heading"
-              className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs dark:border-zinc-800 dark:bg-zinc-900/80"
-            >
-              <div>
-                <h2
-                  id="spotlight-docs-heading"
-                  className="flex items-center gap-2 text-base font-bold text-zinc-900 dark:text-zinc-50"
-                >
-                  <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-                  <span>Inspect signatures, redact IDs &amp; prepare portal documents</span>
-                </h2>
-                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-                  Validate PDF signature fields, mask sensitive digits, or resize portal photos and PDFs below 100 KB:
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {[
-                    "pdf-signature-inspector",
-                    "bulk-pdf-signature-checker",
-                    "pdf-sign",
-                    "pdf-page-organizer",
-                    "id-masker",
-                    "exam-photo-resizer",
-                    "pdf-compress",
-                    "pdf-watermark",
-                    "docx-converter",
-                    "pdf-viewer",
-                  ].map((slug) => {
-                    const tool = getToolBySlug(slug);
-                    if (!tool) return null;
-                    return (
-                      <Link
-                        key={slug}
-                        href={`/tools/${slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-emerald-500/50 hover:bg-emerald-50 hover:text-emerald-900 dark:border-zinc-700/80 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-200"
-                      >
-                        <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                        <span>{tool.name}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="mt-5 border-t border-zinc-200/80 pt-5 dark:border-zinc-800">
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Finance, GST &amp; business workflow tools
-                </h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {[
-                    "income-tax-regime-calculator",
-                    "gst-vat-calculator",
-                    "loan-emi-calculator",
-                    "sip-calculator",
-                    "invoice-generator",
-                    "quotation-generator",
-                    "overtime-salary-calculator",
-                    "cbm-calculator",
-                    "discount-calculator",
-                  ].map((slug) => {
-                    const tool = getToolBySlug(slug);
-                    if (!tool) return null;
-                    return (
-                      <Link
-                        key={slug}
-                        href={`/tools/${slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-amber-500/50 hover:bg-amber-50 hover:text-amber-900 dark:border-zinc-700/80 dark:bg-zinc-950/70 dark:text-zinc-200 dark:hover:border-amber-500/50 dark:hover:bg-amber-950/40 dark:hover:text-amber-200"
-                      >
-                        <ToolIcon name={tool.icon} className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-                        <span>{tool.name}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            {/* Browse by Category 4x2 Card Grid */}
-            <section id="all-tools" aria-labelledby="browse-category-heading">
-              <h2
-                id="browse-category-heading"
-                className="mb-5 text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
               >
-                Browse by category
-              </h2>
+                {cat.shortName} ({getToolsByCategory(cat.id).length})
+              </button>
+            ))}
+          </div>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {CATEGORIES.map((category) => {
-                  const catTools = getToolsByCategory(category.id);
-                  const subcats = getSubcategoriesForCategory(category.id)
-                    .map((g) => g.name)
-                    .slice(0, 4);
+          {visibleDiscover.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-10 text-center text-sm text-[var(--text-muted)]">
+              No tools match your filter. Try clearing the search box.
+            </div>
+          ) : viewMode === "grid" ? (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleDiscover.map((tool) => (
+                <ToolCard
+                  key={tool.slug}
+                  tool={tool}
+                  isFavorite={isFavorite(tool.slug)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {visibleDiscover.map((tool) => (
+                <ToolCard
+                  key={tool.slug}
+                  tool={tool}
+                  compact
+                  isFavorite={isFavorite(tool.slug)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          )}
 
-                  return (
-                    <div
-                      key={category.id}
-                      id={`category-${category.id}`}
-                      className="card-elevate flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-white p-5 shadow-xs hover:border-zinc-300 hover:shadow-md dark:border-white/[0.08] dark:bg-zinc-900/90 dark:hover:border-white/[0.15]"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <Link
-                            href={`/category/${category.id}`}
-                            className="flex items-center gap-2.5 group"
-                          >
-                            <div className={cn("flex h-9 w-9 items-center justify-center rounded-lg border", category.iconBoxClass)}>
-                              <ToolIcon name={category.icon} className="h-4 w-4" />
-                            </div>
-                            <h3 className="text-base font-semibold text-zinc-900 group-hover:text-teal-700 dark:text-zinc-100 dark:group-hover:text-teal-400">
-                              {category.name}
-                            </h3>
-                          </Link>
-                          <span className="text-xs font-medium text-zinc-400">
-                            {catTools.length} tools
-                          </span>
-                        </div>
-
-                        <p className="mt-2 line-clamp-1 text-xs text-zinc-500 dark:text-zinc-400">
-                          {subcats.join(" · ")}
-                        </p>
-
-                        <ul className="mt-4 space-y-1.5 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                          {catTools.slice(0, 4).map((tool) => (
-                            <li key={tool.slug}>
-                              <Link
-                                href={`/tools/${tool.slug}`}
-                                className="flex items-center gap-2 rounded-md px-1.5 py-1 text-sm text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
-                              >
-                                <ToolIcon name={tool.icon} className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
-                                <span className="truncate">{tool.name}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-4 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                        <Link
-                          href={`/category/${category.id}`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
-                        >
-                          <span>See all {catTools.length} {category.shortName} tools</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Guides Section */}
-            <section aria-labelledby="guides-heading">
-              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h2 id="guides-heading" className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                    Guides
-                  </h2>
-                  <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                    Practical walkthroughs with worked examples and privacy tips:
-                  </p>
-                </div>
-                <Link
-                  href="/guides"
-                  className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
-                >
-                  All {GUIDES.length} guides →
-                </Link>
-              </div>
-
-              <div className="grid gap-x-8 gap-y-3 md:grid-cols-2">
-                {GUIDES.map((guide) => (
-                  <Link
-                    key={guide.slug}
-                    href={`/guides/${guide.slug}`}
-                    className="group flex items-start justify-between gap-3 border-b border-zinc-200/80 py-2.5 text-sm transition-colors hover:border-teal-600/50 dark:border-zinc-800"
-                  >
-                    <span className="flex items-start gap-2.5 font-medium text-zinc-800 underline-offset-4 group-hover:text-teal-700 group-hover:underline dark:text-zinc-200 dark:group-hover:text-teal-400">
-                      <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400 group-hover:text-teal-700 dark:group-hover:text-teal-400" />
-                      <span>{guide.title}</span>
-                    </span>
-                    <span className="shrink-0 text-xs text-zinc-400">{guide.readTime}</span>
-                  </Link>
-                ))}
-              </div>
-            </section>
-
-            {/* How officeTools Handles Your Files */}
-            <section
-              aria-labelledby="privacy-architecture-heading"
-              className="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-xs sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90"
-            >
-              <h2
-                id="privacy-architecture-heading"
-                className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50"
+          {discoverMatches.length > 12 && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllDiscover((s) => !s)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-page)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
               >
-                How officeTools handles your files
+                {showAllDiscover
+                  ? "Show fewer tools"
+                  : `Show all ${discoverMatches.length} matching tools`}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* =================================================================
+          04. SMART FILE & WORKFLOW STUDIOS
+          ================================================================= */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Link
+            href="/smart-file"
+            className="card-elevate group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 hover:border-teal-600/40"
+          >
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-400">
+                <Sparkles className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                Smart File Engine
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Drop any file to detect its true format via magic bytes, compute its SHA-256 checksum, inspect metadata, and hand it off seamlessly into compatible tools.
+              </p>
+            </div>
+            <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400">
+              Open Smart File Engine <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workflows"
+            className="card-elevate group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 hover:border-teal-600/40"
+          >
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800/70 dark:bg-indigo-950/50 dark:text-indigo-400">
+                <Workflow className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                Workflow Automation Studio
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Chain real multi-step pipelines for PDFs (watermark, rotate, page numbers), images (resize, grayscale, compress → ZIP), and spreadsheets (trim, dedupe → XLSX).
+              </p>
+            </div>
+            <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 dark:text-teal-400">
+              Open Workflow Studio <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* =================================================================
+          05. STUDENT HUB & ENGINEERING LAB
+          ================================================================= */}
+      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
+                <GraduationCap className="h-5 w-5 text-violet-600 dark:text-violet-400" />
+                Student Hub
               </h2>
+              <Link
+                href="/category/student-hub"
+                className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                All 7 tools →
+              </Link>
+            </div>
+            <div className="space-y-2">
+              {studentTools.map((t) => (
+                <ToolCard
+                  key={t.slug}
+                  tool={t}
+                  compact
+                  isFavorite={isFavorite(t.slug)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          </div>
 
-              <div className="mt-6 grid gap-6 md:grid-cols-3">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400">
-                    <Cpu className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      Processed on your device
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      Every tool runs inside your browser tab using Canvas, Web Crypto, Web Audio, and local JS libraries. Your files, text, and numbers are never uploaded.
-                    </p>
-                  </div>
-                </div>
+          <div>
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
+                <Cpu className="h-5 w-5 text-orange-600 dark:text-orange-400" />
+                Engineering Lab
+              </h2>
+              <Link
+                href="/category/engineering-lab"
+                className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                All 7 tools →
+              </Link>
+            </div>
+            <div className="space-y-2">
+              {engineeringTools.map((t) => (
+                <ToolCard
+                  key={t.slug}
+                  tool={t}
+                  compact
+                  isFavorite={isFavorite(t.slug)}
+                  onToggleFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400">
-                    <WifiOff className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      Works offline as a PWA
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      Heavy tool libraries and the PDF.js worker are self-hosted and cached locally—keep working even without internet.
-                    </p>
-                  </div>
-                </div>
+      {/* =================================================================
+          06. BUSINESS & DEVELOPER TOOLKIT STRIP
+          ================================================================= */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <Briefcase className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              Business &amp; Office Productivity
+            </div>
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              GST invoices, HR payslips, employee ID cards, Gantt timelines, meeting minutes (DOCX/PDF), and email templates.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href="/category/generators" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                Business &amp; QR
+              </Link>
+              <Link href="/category/hr-employee" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                HR &amp; Employees
+              </Link>
+              <Link href="/category/meetings-teams" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                Meetings &amp; Teams
+              </Link>
+              <Link href="/category/data-spreadsheets" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                Excel Studio
+              </Link>
+            </div>
+          </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700 dark:bg-teal-950/60 dark:text-teal-400">
-                    <UserX className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      Free, no sign-up, no ads
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      No accounts, no watermarks, and no behavioral trackers. Pinned favourites and recent tools stay strictly in this browser.
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+              <Code2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              Developer Toolkit
+            </div>
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              JSON formatter, JSON → TypeScript, live API Request Builder, Regex tester, JWT decoder, SQL formatter, and Screenshot Studio.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href="/tools/json-to-typescript" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                JSON → TS
+              </Link>
+              <Link href="/tools/api-request-builder" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                API Builder
+              </Link>
+              <Link href="/tools/screenshot-studio" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                Screenshot Studio
+              </Link>
+              <Link href="/category/developer" className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--bg-subtle)]">
+                All 21 →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-teal-700 dark:text-teal-400" />
-                  Read the full architecture breakdown in our{" "}
-                  <Link href="/privacy" className="font-medium text-teal-700 underline dark:text-teal-400">
-                    Privacy Policy
-                  </Link>
-                  .
+      {/* =================================================================
+          07. PRIVACY & OFFLINE ARCHITECTURE STRIP
+          ================================================================= */}
+      <section className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)] py-12">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:px-8">
+          {[
+            { icon: Lock, title: "Zero Uploads", desc: "Files stay inside your browser tab memory." },
+            { icon: UserX, title: "No Sign-Up", desc: "Open any tool and start immediately." },
+            { icon: WifiOff, title: "Works Offline", desc: "Installable PWA ready for Airplane Mode." },
+            { icon: Zap, title: "Free Forever", desc: "No ads, no paywalls, zero usage limits." },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-teal-700 dark:text-teal-400">
+                  <Icon className="h-4 w-4" />
                 </span>
-                <Link href="/contact" className="hover:underline">
-                  Feedback &amp; tool requests →
-                </Link>
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h3>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{item.desc}</p>
+                </div>
               </div>
-            </section>
-          </>
-        )}
-      </div>
+            );
+          })}
+        </div>
+        <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/privacy"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Inspect your browser storage on /privacy →
+          </Link>
+        </div>
+      </section>
+
+      {/* =================================================================
+          08. FREQUENTLY ASKED QUESTIONS
+          ================================================================= */}
+      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+        <h2 className="mb-6 text-center text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+          Frequently asked questions
+        </h2>
+        <div className="divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          {FAQ_ITEMS.map((item) => (
+            <details key={item.q} className="group px-5 py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-[var(--text-primary)]">
+                <span>{item.q}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180" />
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

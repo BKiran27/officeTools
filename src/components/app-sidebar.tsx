@@ -13,25 +13,67 @@ import {
   PanelLeftOpen,
   ShieldCheck,
   SlidersHorizontal,
+  Compass,
 } from "lucide-react";
-import { CATEGORIES, getToolsByCategory } from "@/lib/tools-registry";
+import { CategoryId, getCategoryById, getToolsByCategory } from "@/lib/tools-registry";
 import { ToolIcon } from "@/components/tool-icon";
 import { useWorkspace } from "@/components/providers/workspace-provider";
 import { cn } from "@/lib/utils";
 
-const PRIMARY_LINKS = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/smart-file", label: "Smart File Engine", icon: Sparkles },
-  { href: "/workflows", label: "Workflow Studio", icon: Workflow },
-  { href: "/workspace", label: "My Workspace", icon: LayoutDashboard },
-  { href: "/guides", label: "Guides", icon: BookOpen },
-];
+interface NavSection {
+  label: string;
+  items: { href: string; label: string; icon: string; isLucide?: React.ComponentType<{ className?: string }>; count?: number }[];
+}
+
+function buildCategoryItems(ids: CategoryId[]) {
+  return ids
+    .map((id) => getCategoryById(id))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+    .map((cat) => ({
+      href: `/category/${cat.id}`,
+      label: cat.name,
+      icon: cat.icon,
+      count: getToolsByCategory(cat.id).length,
+    }));
+}
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { sidebarCollapsed, toggleSidebar, density, toggleDensity } = useWorkspace();
 
+  const sections: NavSection[] = [
+    {
+      label: "Home",
+      items: [
+        { href: "/", label: "Overview", icon: "Home", isLucide: Home },
+        { href: "/#discover", label: "Discover", icon: "Compass", isLucide: Compass },
+        { href: "/guides", label: "Guides", icon: "BookOpen", isLucide: BookOpen },
+      ],
+    },
+    {
+      label: "Workspace",
+      items: [
+        { href: "/workspace", label: "My Workspace", icon: "LayoutDashboard", isLucide: LayoutDashboard },
+        { href: "/smart-file", label: "Smart File Engine", icon: "Sparkles", isLucide: Sparkles },
+        { href: "/workflows", label: "Saved Workflows", icon: "Workflow", isLucide: Workflow },
+      ],
+    },
+    {
+      label: "Create",
+      items: buildCategoryItems(["documents", "images", "audio-video", "text-writing"]),
+    },
+    {
+      label: "Productivity",
+      items: buildCategoryItems(["student-hub", "generators", "hr-employee", "meetings-teams", "communication"]),
+    },
+    {
+      label: "Develop",
+      items: buildCategoryItems(["developer", "engineering-lab", "data-spreadsheets", "calculators-converters"]),
+    },
+  ];
+
   const isActive = (href: string) => {
+    if (href.startsWith("/#")) return false;
     const clean = (pathname || "/").replace(/\/$/, "") || "/";
     if (href === "/") return clean === "/";
     return clean === href || clean.startsWith(`${href}/`);
@@ -41,16 +83,21 @@ export function AppSidebar() {
     <aside
       aria-label="Workspace sidebar"
       className={cn(
-        "no-print sticky top-16 hidden h-[calc(100vh-4rem)] shrink-0 flex-col border-r border-zinc-200/80 bg-white/80 transition-[width] duration-200 lg:flex dark:border-white/[0.08] dark:bg-zinc-950/75",
-        sidebarCollapsed ? "w-16" : "w-60"
+        "no-print sticky top-14 hidden h-[calc(100vh-3.5rem)] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-page)] transition-[width] duration-200 ease-out lg:flex",
+        sidebarCollapsed ? "w-15" : "w-60"
       )}
     >
       <div className="flex flex-1 flex-col overflow-y-auto px-2.5 py-3">
-        {/* Collapse Toggle */}
-        <div className={cn("mb-2 flex items-center", sidebarCollapsed ? "justify-center" : "justify-between px-2")}>
+        {/* Collapse toggle row */}
+        <div
+          className={cn(
+            "mb-2 flex items-center",
+            sidebarCollapsed ? "justify-center" : "justify-between px-2"
+          )}
+        >
           {!sidebarCollapsed && (
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
-              Workspace
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              Navigation
             </span>
           )}
           <button
@@ -58,103 +105,105 @@ export function AppSidebar() {
             onClick={toggleSidebar}
             title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200 cursor-pointer"
+            className="rounded-md p-1 text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
           >
-            {sidebarCollapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            {sidebarCollapsed ? <PanelLeftOpen className="h-3.5 w-3.5" /> : <PanelLeftClose className="h-3.5 w-3.5" />}
           </button>
         </div>
 
-        {/* Core App Routes */}
-        <nav className="space-y-0.5">
-          {PRIMARY_LINKS.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                title={sidebarCollapsed ? item.label : undefined}
-                className={cn(
-                  "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors",
-                  sidebarCollapsed && "justify-center px-0",
-                  active
-                    ? "bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300"
-                    : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
-                )}
-              >
-                <Icon className={cn("h-4 w-4 shrink-0", active && "text-teal-600 dark:text-teal-400")} />
-                {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-              </Link>
-            );
-          })}
+        <nav className="space-y-4">
+          {sections.map((section) => (
+            <div key={section.label}>
+              {!sidebarCollapsed && (
+                <p className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+                  {section.label}
+                </p>
+              )}
+              <div className="space-y-0.5">
+                {section.items.map((item) => {
+                  const active = isActive(item.href);
+                  const LucideIcon = item.isLucide;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      title={sidebarCollapsed ? item.label : undefined}
+                      className={cn(
+                        "group relative flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] transition-colors",
+                        sidebarCollapsed && "justify-center px-0 py-2",
+                        active
+                          ? "bg-[var(--bg-surface)] font-medium text-teal-800 shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-[var(--border-subtle)] dark:text-teal-300"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                      )}
+                    >
+                      {active && !sidebarCollapsed && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r-full bg-teal-600 dark:bg-teal-400"
+                        />
+                      )}
+                      <span className="flex min-w-0 items-center gap-2.5 pl-0.5">
+                        {LucideIcon ? (
+                          <LucideIcon
+                            className={cn(
+                              "h-3.5 w-3.5 shrink-0 transition-colors",
+                              active
+                                ? "text-teal-600 dark:text-teal-400"
+                                : "text-[var(--text-muted)] group-hover:text-[var(--text-primary)]"
+                            )}
+                          />
+                        ) : (
+                          <ToolIcon
+                            name={item.icon}
+                            className={cn(
+                              "h-3.5 w-3.5 shrink-0 transition-colors",
+                              active
+                                ? "text-teal-600 dark:text-teal-400"
+                                : "text-[var(--text-muted)] group-hover:text-[var(--text-primary)]"
+                            )}
+                          />
+                        )}
+                        {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
+                      </span>
+                      {!sidebarCollapsed && typeof item.count === "number" && (
+                        <span className="font-mono text-[10px] tabular-nums text-[var(--text-muted)]">
+                          {item.count}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
-
-        {/* Categories */}
-        <div className="mt-5">
-          {!sidebarCollapsed && (
-            <p className="mb-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
-              Studios &amp; Categories
-            </p>
-          )}
-          <nav className="space-y-0.5">
-            {CATEGORIES.map((cat) => {
-              const href = `/category/${cat.id}`;
-              const active = isActive(href);
-              const count = getToolsByCategory(cat.id).length;
-              return (
-                <Link
-                  key={cat.id}
-                  href={href}
-                  title={sidebarCollapsed ? `${cat.name} (${count})` : undefined}
-                  className={cn(
-                    "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors",
-                    sidebarCollapsed && "justify-center px-0 py-2",
-                    active
-                      ? "bg-zinc-100 font-semibold text-teal-700 dark:bg-zinc-900 dark:text-teal-400"
-                      : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-                  )}
-                >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <ToolIcon name={cat.icon} className="h-3.5 w-3.5 shrink-0" />
-                    {!sidebarCollapsed && <span className="truncate">{cat.name}</span>}
-                  </span>
-                  {!sidebarCollapsed && (
-                    <span className="font-mono text-[10px] text-zinc-400">{count}</span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
       </div>
 
-      {/* Bottom Controls */}
-      <div className="border-t border-zinc-200/80 p-2.5 space-y-1 dark:border-white/[0.08]">
+      {/* Footer utility rail */}
+      <div className="space-y-0.5 border-t border-[var(--border-subtle)] p-2.5">
         <button
           type="button"
           onClick={toggleDensity}
           title={`Switch to ${density === "comfortable" ? "compact" : "comfortable"} density`}
           className={cn(
-            "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100 cursor-pointer",
+            "flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer",
             sidebarCollapsed && "justify-center px-0"
           )}
         >
-          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
-          {!sidebarCollapsed && (
-            <span className="capitalize">Density: {density}</span>
-          )}
+          <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+          {!sidebarCollapsed && <span className="capitalize">Density: {density}</span>}
         </button>
 
         <Link
           href="/privacy"
-          title={sidebarCollapsed ? "Privacy & Storage" : undefined}
+          title={sidebarCollapsed ? "Local Privacy & Storage" : undefined}
           className={cn(
-            "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100",
+            "flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]",
             sidebarCollapsed && "justify-center px-0"
           )}
         >
           <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-          {!sidebarCollapsed && <span>Local Privacy</span>}
+          {!sidebarCollapsed && <span>Zero-Upload Privacy</span>}
         </Link>
       </div>
     </aside>
