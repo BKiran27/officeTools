@@ -194,38 +194,58 @@ export function HomeClient() {
       {/* =================================================================
           01. HERO — Editorial Precision + Live Interactive Workspace Preview
           ================================================================= */}
-      <section className="hero-surface-grid relative border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              <span>{TOOLS.length} Local Browser Tools · Zero Uploads</span>
-            </div>
+      <section className="hero-aura relative border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+          <div className="animate-fade-up mx-auto max-w-3xl text-center">
+            <Link
+              href="/smart-file"
+              className="group mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] shadow-xs backdrop-blur-sm transition-colors hover:border-teal-500/50 hover:text-[var(--text-primary)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
+              <span>New · Smart File Engine, Workflow Studio &amp; Screenshot Studio</span>
+              <ArrowRight className="h-3 w-3 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5" />
+            </Link>
 
-            <h1 className="text-balance text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-              Everything you need.{" "}
+            <h1 className="text-balance text-4xl font-semibold tracking-[-0.04em] text-[var(--text-primary)] sm:text-6xl lg:text-[4rem] lg:leading-[1.04]">
+              Everything you need.
+              <br />
               <span className="text-teal-700 dark:text-teal-400">One workspace.</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Powerful tools for documents, productivity, creativity, engineering and everyday work. All in one place.
+            <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+              {TOOLS.length} precision tools for documents, spreadsheets, design, engineering, and everyday work — running 100% locally in your browser.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="#discover"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white shadow-xs transition-all hover:bg-zinc-800 dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-zinc-900 px-6 text-sm font-medium text-white shadow-sm transition-all hover:bg-zinc-800 active:scale-[0.98] dark:bg-teal-500 dark:text-zinc-950 dark:hover:bg-teal-400"
               >
                 Explore Tools
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href="/workspace"
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 text-sm font-medium text-[var(--text-primary)] shadow-xs transition-all hover:bg-[var(--bg-subtle)] active:scale-[0.98]"
               >
                 <LayoutDashboard className="h-4 w-4 text-[var(--text-muted)]" />
                 Open Workspace
               </Link>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Lock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> Zero uploads
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <UserX className="h-3 w-3 text-teal-600 dark:text-teal-400" /> No sign-up
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <WifiOff className="h-3 w-3 text-sky-600 dark:text-sky-400" /> Works offline
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Zap className="h-3 w-3 text-amber-600 dark:text-amber-400" /> Free forever
+              </span>
             </div>
           </div>
 
@@ -429,7 +449,7 @@ export function HomeClient() {
                           <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                             <Star className="h-3 w-3 text-amber-500" /> Pinned Favourites
                           </p>
-                          <div className="grid gap-2 sm:grid-cols-3">
+                          <div className="grid gap-2 sm:grid-cols-2">
                             {favoriteTools.slice(0, 6).map((t) => (
                               <ToolCard
                                 key={t.slug}
@@ -456,7 +476,7 @@ export function HomeClient() {
                               Clear
                             </button>
                           </div>
-                          <div className="grid gap-2 sm:grid-cols-3">
+                          <div className="grid gap-2 sm:grid-cols-2">
                             {recentTools.slice(0, 6).map((t) => (
                               <ToolCard
                                 key={t.slug}
@@ -493,9 +513,134 @@ export function HomeClient() {
       </section>
 
       {/* =================================================================
-          02. POPULAR TOOLS (Asymmetric Layout)
+          02. FLAGSHIP BENTO SHOWCASE (Linear / Apple / Raycast Rhythm)
           ================================================================= */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+              Built like native software
+            </p>
+            <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
+              Crafted for speed, clarity, and privacy
+            </h2>
+          </div>
+          <Link
+            href="/workspace"
+            className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+          >
+            Open My Workspace →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {/* Smart File Engine — Wide 2-col Bento */}
+          <Link href="/smart-file" className="bento-card group flex flex-col justify-between p-6 md:col-span-2">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200/80 bg-teal-50 text-teal-700 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-400">
+                  <Sparkles className="h-5 w-5" />
+                </span>
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">SHA-256 · Magic Bytes</span>
+              </div>
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                Smart File Engine
+              </h3>
+              <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
+                Drop any document, image, or workbook. We verify its true binary signature, inspect dimensions/pages/sheets, and hand it straight into compatible tools in browser memory.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              {["PDF", "PNG", "JPG", "WEBP", "XLSX", "CSV", "JSON", "MP3", "MP4", "ZIP"].map((ext) => (
+                <span
+                  key={ext}
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-secondary)] transition-colors group-hover:border-teal-500/30"
+                >
+                  {ext}
+                </span>
+              ))}
+            </div>
+          </Link>
+
+          {/* Screenshot Studio — Live Miniature Mockup Bento */}
+          <Link href="/tools/screenshot-studio" className="bento-card group flex flex-col justify-between p-6">
+            <div>
+              <div className="mb-4 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br from-teal-700 via-teal-800 to-slate-900 p-3 shadow-inner">
+                <div className="w-full max-w-[180px] overflow-hidden rounded-lg border border-white/20 bg-zinc-900 shadow-lg transition-transform duration-300 group-hover:scale-[1.04]">
+                  <div className="flex items-center gap-1 border-b border-white/10 bg-zinc-800/90 px-2 py-1">
+                    <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  </div>
+                  <div className="space-y-1.5 p-2.5">
+                    <div className="h-1.5 w-3/4 rounded bg-teal-400/70" />
+                    <div className="h-1.5 w-1/2 rounded bg-white/25" />
+                    <div className="h-1.5 w-5/6 rounded bg-white/15" />
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                Screenshot Studio
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Paste with Ctrl+V, add macOS frames &amp; gradients, export crisp 2× PNG.
+              </p>
+            </div>
+          </Link>
+
+          {/* Workflow Studio — Node Flow Bento */}
+          <Link href="/workflows" className="bento-card group flex flex-col justify-between p-6">
+            <div>
+              <div className="mb-4 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-5">
+                {["Drop", "Clean", "Export"].map((step, i) => (
+                  <React.Fragment key={step}>
+                    <span className="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[var(--text-primary)] shadow-xs">
+                      {step}
+                    </span>
+                    {i < 2 && <ArrowRight className="h-3 w-3 shrink-0 text-teal-600 dark:text-teal-400" />}
+                  </React.Fragment>
+                ))}
+              </div>
+              <h3 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                Workflow Studio
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Chain real PDF, batch image, and Excel cleaning steps into reusable pipelines.
+              </p>
+            </div>
+          </Link>
+
+          {/* Zero-Upload Privacy — Wide 2-col Bento */}
+          <Link href="/privacy" className="bento-card group flex flex-col justify-between p-6 md:col-span-2">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="max-w-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/50 dark:text-emerald-300">
+                  <ShieldCheck className="h-3.5 w-3.5" /> Verified On-Device
+                </span>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                  Private by architecture, not just policy
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  Disconnect from Wi-Fi and test it yourself. Every PDF merge, spreadsheet clean, and cryptographic hash executes solely inside your browser tab.
+                </p>
+              </div>
+              <div className="shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-6 py-4 text-center">
+                <p className="font-mono text-3xl font-bold tracking-tight text-emerald-600 dark:text-emerald-400">
+                  0 KB
+                </p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                  Uploaded to servers
+                </p>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* =================================================================
+          03. POPULAR TOOLS
+          ================================================================= */}
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
@@ -590,7 +735,7 @@ export function HomeClient() {
           </div>
 
           {/* Horizontal Category Filter Pills */}
-          <div className="mb-6 flex gap-1.5 overflow-x-auto pb-1">
+          <div className="no-scrollbar mb-6 flex gap-1.5 overflow-x-auto pb-1">
             <button
               type="button"
               onClick={() => {

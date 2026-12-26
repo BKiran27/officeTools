@@ -100,11 +100,11 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
       </nav>
 
       {/* Tool Header */}
-      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-zinc-200 pb-6 md:flex-row md:items-start dark:border-white/[0.08]">
+      <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 md:flex-row md:items-start">
         <div className="flex items-start gap-4">
           <div
             className={cn(
-              "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border",
+              "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border shadow-xs",
               category?.iconBoxClass ||
                 "border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-400"
             )}
@@ -113,15 +113,15 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+              <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
                 {tool.name}
               </h1>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50/80 px-2.5 py-0.5 text-xs font-medium text-teal-800 dark:border-teal-800/70 dark:bg-teal-950/50 dark:text-teal-300">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Runs locally · No uploads
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <ShieldCheck className="h-3 w-3" />
+                On-device · Zero uploads
               </span>
             </div>
-            <p className="mt-1.5 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
+            <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {tool.description}
             </p>
           </div>
@@ -410,11 +410,11 @@ export function ToolPanel({
   return (
     <section
       className={cn(
-        "flex flex-col rounded-xl border border-zinc-200/90 bg-white shadow-xs dark:border-white/[0.08] dark:bg-zinc-900/90",
+        "flex flex-col rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]",
         className
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 px-5 py-3.5 dark:border-white/[0.07]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-5 py-3.5">
         <div>
           <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
             {icon && <span className="text-teal-600 dark:text-teal-400">{icon}</span>}
