@@ -5,7 +5,10 @@ import { SITE_CONFIG } from "@/lib/site";
 import { withBasePath } from "@/lib/asset-path";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
+import { WorkspaceProvider } from "@/components/providers/workspace-provider";
 import { Navbar } from "@/components/navbar";
+import { AppSidebar } from "@/components/app-sidebar";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { Footer } from "@/components/footer";
 import { PwaRegister } from "@/components/pwa-register";
 
@@ -96,18 +99,26 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
         <ThemeProvider>
           <ToastProvider>
-            <PwaRegister />
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-            >
-              Skip to content
-            </a>
-            <Navbar />
-            <div id="main-content" className="flex-1">
-              {children}
-            </div>
-            <Footer />
+            <WorkspaceProvider>
+              <PwaRegister />
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+              >
+                Skip to content
+              </a>
+              <Navbar />
+              <div className="flex flex-1 min-w-0">
+                <AppSidebar />
+                <div className="flex min-w-0 flex-1 flex-col pb-16 lg:pb-0">
+                  <div id="main-content" className="flex-1 min-w-0">
+                    {children}
+                  </div>
+                  <Footer />
+                </div>
+              </div>
+              <MobileBottomNav />
+            </WorkspaceProvider>
           </ToastProvider>
         </ThemeProvider>
       </body>

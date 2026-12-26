@@ -395,12 +395,14 @@ export function ToolGrid({
 export function ToolPanel({
   title,
   subtitle,
+  icon,
   actions,
   children,
   className,
 }: {
   title: string;
   subtitle?: string;
+  icon?: React.ReactNode;
   actions?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
@@ -414,7 +416,10 @@ export function ToolPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 px-5 py-3.5 dark:border-white/[0.07]">
         <div>
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</h2>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            {icon && <span className="text-teal-600 dark:text-teal-400">{icon}</span>}
+            {title}
+          </h2>
           {subtitle && (
             <p className="text-xs text-zinc-500 dark:text-zinc-400">{subtitle}</p>
           )}

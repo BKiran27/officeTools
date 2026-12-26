@@ -113,6 +113,18 @@ import {
   Target,
   Wallet,
   CreditCard,
+  GraduationCap,
+  Cpu,
+  FlaskConical,
+  Workflow,
+  LayoutDashboard,
+  Activity,
+  Sigma,
+  Zap,
+  Send,
+  Frame,
+  BookMarked,
+  Flame,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
@@ -229,6 +241,18 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; "aria-h
   Target,
   Wallet,
   CreditCard,
+  GraduationCap,
+  Cpu,
+  FlaskConical,
+  Workflow,
+  LayoutDashboard,
+  Activity,
+  Sigma,
+  Zap,
+  Send,
+  Frame,
+  BookMarked,
+  Flame,
 };
 
 export function ToolIcon({ name, className }: { name: string; className?: string }) {

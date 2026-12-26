@@ -195,6 +195,31 @@ const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "professional-notice-generator": dynamic(() => import("@/tools/communication/professional-notice-generator"), { loading }),
   "thank-you-email-generator": dynamic(() => import("@/tools/communication/thank-you-email-generator"), { loading }),
   "apology-email-generator": dynamic(() => import("@/tools/communication/apology-email-generator"), { loading }),
+
+  // Screenshot Studio
+  "screenshot-studio": dynamic(() => import("@/tools/images/screenshot-studio"), { loading }),
+
+  // Developer Studio Extras
+  "json-to-typescript": dynamic(() => import("@/tools/developer/json-to-typescript"), { loading }),
+  "api-request-builder": dynamic(() => import("@/tools/developer/api-request-builder"), { loading }),
+
+  // Student Hub
+  "cgpa-sgpa-calculator": dynamic(() => import("@/tools/student/cgpa-sgpa-calculator"), { loading }),
+  "marks-needed-calculator": dynamic(() => import("@/tools/student/marks-needed-calculator"), { loading }),
+  "flashcards-study-tool": dynamic(() => import("@/tools/student/flashcards-study-tool"), { loading }),
+  "exam-countdown-planner": dynamic(() => import("@/tools/student/exam-countdown-planner"), { loading }),
+  "timetable-generator": dynamic(() => import("@/tools/student/timetable-generator"), { loading }),
+  "assignment-cover-page": dynamic(() => import("@/tools/student/assignment-cover-page"), { loading }),
+  "habit-streak-tracker": dynamic(() => import("@/tools/student/habit-streak-tracker"), { loading }),
+
+  // Engineering Lab
+  "logic-gate-simulator": dynamic(() => import("@/tools/engineering/logic-gate-simulator"), { loading }),
+  "kmap-boolean-solver": dynamic(() => import("@/tools/engineering/kmap-boolean-solver"), { loading }),
+  "resistor-color-code": dynamic(() => import("@/tools/engineering/resistor-color-code"), { loading }),
+  "sorting-algorithm-visualizer": dynamic(() => import("@/tools/engineering/sorting-algorithm-visualizer"), { loading }),
+  "cpu-scheduling-simulator": dynamic(() => import("@/tools/engineering/cpu-scheduling-simulator"), { loading }),
+  "beam-sfd-bmd-calculator": dynamic(() => import("@/tools/engineering/beam-sfd-bmd-calculator"), { loading }),
+  "fourier-series-visualizer": dynamic(() => import("@/tools/engineering/fourier-series-visualizer"), { loading }),
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {

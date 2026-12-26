@@ -9,7 +9,9 @@ export type CategoryId =
   | "generators"
   | "hr-employee"
   | "meetings-teams"
-  | "communication";
+  | "communication"
+  | "student-hub"
+  | "engineering-lab";
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -136,6 +138,24 @@ export const CATEGORIES: CategoryMeta[] = [
     icon: "MailOpen",
     accentClass: "text-pink-700 dark:text-pink-300 bg-pink-50 dark:bg-pink-950/50 border-pink-200/70 dark:border-pink-800/60",
     iconBoxClass: "bg-pink-50 text-pink-600 border-pink-200/80 dark:bg-pink-950/50 dark:text-pink-400 dark:border-pink-800/60",
+  },
+  {
+    id: "student-hub",
+    name: "Student Hub",
+    shortName: "Students",
+    description: "CGPA/SGPA calculators, marks needed, flashcards, timetables, exams, and study habits.",
+    icon: "GraduationCap",
+    accentClass: "text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/50 border-violet-200/70 dark:border-violet-800/60",
+    iconBoxClass: "bg-violet-50 text-violet-600 border-violet-200/80 dark:bg-violet-950/50 dark:text-violet-400 dark:border-violet-800/60",
+  },
+  {
+    id: "engineering-lab",
+    name: "Engineering Lab",
+    shortName: "Eng Lab",
+    description: "Logic gates, K-map solver, resistors, sorting visualizers, CPU scheduling, beams, and Fourier.",
+    icon: "Cpu",
+    accentClass: "text-orange-700 dark:text-orange-300 bg-orange-50 dark:bg-orange-950/50 border-orange-200/70 dark:border-orange-800/60",
+    iconBoxClass: "bg-orange-50 text-orange-600 border-orange-200/80 dark:bg-orange-950/50 dark:text-orange-400 dark:border-orange-800/60",
   },
 ];
 
@@ -2544,6 +2564,260 @@ export const TOOLS: ToolMeta[] = [
     keywords: ["apology email", "delay apology", "billing error", "correction"],
     howItWorks: ["Choose scenario, explain the issue, and state your fix.", "Copy calm, professional apology email."],
     related: ["professional-email-generator", "follow-up-email-generator", "thank-you-email-generator"],
+  },
+
+  // ================= SCREENSHOT STUDIO (Image Studio) =================
+  {
+    slug: "screenshot-studio",
+    name: "Screenshot Studio",
+    description: "Turn raw screenshots into polished mockups with gradients, window frames, shadows, and 2× PNG export.",
+    category: "images",
+    subcategory: "Edit & Enhance",
+    icon: "Frame",
+    keywords: ["screenshot", "mockup", "beautify", "shotspa", "frame", "gradient", "twitter", "x post"],
+    acceptExtensions: ["png", "jpg", "jpeg", "webp"],
+    howItWorks: [
+      "Upload or paste (Ctrl+V) any screenshot from your clipboard.",
+      "Pick a gradient background, window chrome (macOS/Browser), padding, radius, shadow, and aspect ratio.",
+      "Export a crisp 2× PNG rendered entirely in your browser.",
+    ],
+    related: ["image-round-corners", "image-crop", "image-compress"],
+    popular: true,
+  },
+
+  // ================= DEVELOPER STUDIO EXTRAS =================
+  {
+    slug: "json-to-typescript",
+    name: "JSON to TypeScript",
+    description: "Generate strict nested TypeScript interfaces or types directly from any JSON payload.",
+    category: "developer",
+    subcategory: "Formatters",
+    icon: "FileCode",
+    keywords: ["json", "typescript", "interface", "type", "codegen", "ts"],
+    howItWorks: [
+      "Paste valid JSON on the left.",
+      "Choose interface or type mode and set a root type name.",
+      "Copy or download the generated .ts file.",
+    ],
+    related: ["json-formatter", "yaml-json-converter", "xml-to-json"],
+  },
+  {
+    slug: "api-request-builder",
+    name: "API Request Builder",
+    description: "Send live GET/POST/PUT/DELETE HTTP requests straight from your browser and inspect latency & JSON.",
+    category: "developer",
+    subcategory: "Network & Web",
+    icon: "Send",
+    keywords: ["api", "http", "rest", "fetch", "postman", "request", "curl"],
+    howItWorks: [
+      "Select an HTTP method, enter a CORS-enabled URL, and optionally add JSON headers or body.",
+      "Click Send Request to call the endpoint directly from your browser with no proxy.",
+      "Inspect status code, response latency, and formatted JSON output.",
+    ],
+    related: ["json-formatter", "jwt-decoder", "url-encoder"],
+  },
+
+  // ================= STUDENT HUB (7) =================
+  {
+    slug: "cgpa-sgpa-calculator",
+    name: "CGPA & SGPA Calculator",
+    description: "Calculate SGPA and cumulative CGPA on a 10-pt or 4-pt scale with target what-if planning.",
+    category: "student-hub",
+    subcategory: "Academics",
+    icon: "GraduationCap",
+    keywords: ["cgpa", "sgpa", "gpa", "grades", "credits", "university", "college", "student"],
+    howItWorks: [
+      "Choose your grading scale (10-pt or 4-pt) and enter subject credits and grade points.",
+      "Optionally enter prior CGPA and completed credits to compute cumulative CGPA.",
+      "Use the target what-if chips to find the exact average SGPA needed in remaining credits.",
+    ],
+    related: ["marks-needed-calculator", "exam-countdown-planner", "attendance-calculator"],
+    popular: true,
+  },
+  {
+    slug: "marks-needed-calculator",
+    name: "Marks Needed Calculator",
+    description: "Find the exact final exam score needed to hit your target grade based on internal weightage.",
+    category: "student-hub",
+    subcategory: "Academics",
+    icon: "Target",
+    keywords: ["marks needed", "exam", "final score", "internal marks", "pass marks", "student"],
+    howItWorks: [
+      "Enter your internal marks scored, maximum marks, and weightage percentage.",
+      "Adjust the target overall percentage slider to see the exact final exam marks required.",
+    ],
+    related: ["cgpa-sgpa-calculator", "exam-countdown-planner", "percentage-calculator"],
+  },
+  {
+    slug: "flashcards-study-tool",
+    name: "Flashcards Study Tool",
+    description: "Create local study decks, flip cards with Space, and track Again/Good/Easy review progress.",
+    category: "student-hub",
+    subcategory: "Study Tools",
+    icon: "BookMarked",
+    keywords: ["flashcards", "study", "revision", "spaced repetition", "deck", "quiz"],
+    howItWorks: [
+      "Add question/answer cards saved automatically in your browser.",
+      "Press Space to flip and 1 / 2 / 3 to rate Again, Good, or Easy.",
+    ],
+    related: ["exam-countdown-planner", "habit-streak-tracker", "pomodoro-timer"],
+  },
+  {
+    slug: "exam-countdown-planner",
+    name: "Exam Countdown Planner",
+    description: "Track multiple exam dates with live day countdowns, syllabus %, and daily study hours needed.",
+    category: "student-hub",
+    subcategory: "Study Tools",
+    icon: "CalendarClock",
+    keywords: ["exam", "countdown", "study planner", "syllabus", "revision", "student"],
+    howItWorks: [
+      "Add each exam subject, date, and estimated total study hours needed.",
+      "Drag the syllabus completion slider to recalculate required daily study hours.",
+    ],
+    related: ["timetable-generator", "flashcards-study-tool", "pomodoro-timer"],
+  },
+  {
+    slug: "timetable-generator",
+    name: "Timetable Generator",
+    description: "Build a color-coded Mon–Sat class timetable saved locally, with CSV export and print view.",
+    category: "student-hub",
+    subcategory: "Planning",
+    icon: "CalendarDays",
+    keywords: ["timetable", "class schedule", "college", "weekly", "print", "student"],
+    howItWorks: [
+      "Click any cell to enter a subject or lab session.",
+      "Matching subject names automatically receive the same color. Print or export as CSV.",
+    ],
+    related: ["exam-countdown-planner", "assignment-cover-page", "habit-streak-tracker"],
+  },
+  {
+    slug: "assignment-cover-page",
+    name: "Assignment Cover Page",
+    description: "Create clean, printable A4 college assignment cover pages in Modern, Classic, or Minimal themes.",
+    category: "student-hub",
+    subcategory: "Documents",
+    icon: "FileText",
+    keywords: ["assignment", "cover page", "front page", "college", "report", "print", "pdf"],
+    howItWorks: [
+      "Choose a cover theme and enter university, subject, student, and faculty details.",
+      "Click Print / Save PDF to export an A4 cover sheet.",
+    ],
+    related: ["timetable-generator", "cgpa-sgpa-calculator", "pdf-merge"],
+  },
+  {
+    slug: "habit-streak-tracker",
+    name: "Habit Streak Tracker",
+    description: "Track daily study habits across a 14-day local grid with automatic streak counting.",
+    category: "student-hub",
+    subcategory: "Study Tools",
+    icon: "Flame",
+    keywords: ["habit tracker", "streak", "study habit", "daily tracker", "student"],
+    howItWorks: [
+      "Add custom daily habits and click squares to mark completed days.",
+      "All progress stays private in localStorage.",
+    ],
+    related: ["flashcards-study-tool", "pomodoro-timer", "exam-countdown-planner"],
+  },
+
+  // ================= ENGINEERING LAB (7) =================
+  {
+    slug: "logic-gate-simulator",
+    name: "Logic Gate Simulator",
+    description: "Interactively test AND, OR, NOT, NAND, NOR, XOR, and XNOR gates with SVG wiring and truth tables.",
+    category: "engineering-lab",
+    subcategory: "Electronics",
+    icon: "Cpu",
+    keywords: ["logic gate", "digital electronics", "and", "or", "nand", "xor", "truth table"],
+    howItWorks: [
+      "Pick any logic gate and toggle inputs A and B between 0 and 1.",
+      "Watch live signal wires update alongside the highlighted truth table row.",
+    ],
+    related: ["kmap-boolean-solver", "resistor-color-code", "fourier-series-visualizer"],
+    popular: true,
+  },
+  {
+    slug: "kmap-boolean-solver",
+    name: "K-Map Boolean Solver",
+    description: "Interactive 2, 3, and 4-variable Karnaugh map minimizer outputting simplified SOP expressions.",
+    category: "engineering-lab",
+    subcategory: "Electronics",
+    icon: "Grid2X2",
+    keywords: ["k-map", "karnaugh map", "boolean", "sop", "quine mccluskey", "digital logic"],
+    howItWorks: [
+      "Select 2, 3, or 4 variables and click cells to toggle minterms between 0 and 1.",
+      "The solver applies Quine-McCluskey minimization to output a minimal SOP expression.",
+    ],
+    related: ["logic-gate-simulator", "resistor-color-code", "cpu-scheduling-simulator"],
+  },
+  {
+    slug: "resistor-color-code",
+    name: "Resistor Color Code",
+    description: "Decode 4-band and 5-band resistor color bands with a live SVG axial resistor diagram.",
+    category: "engineering-lab",
+    subcategory: "Electronics",
+    icon: "Zap",
+    keywords: ["resistor", "color code", "ohm", "4-band", "5-band", "electronics"],
+    howItWorks: [
+      "Toggle between 4-band and 5-band resistors and select each band color.",
+      "Read the formatted resistance value and tolerance instantly.",
+    ],
+    related: ["logic-gate-simulator", "kmap-boolean-solver", "fourier-series-visualizer"],
+  },
+  {
+    slug: "sorting-algorithm-visualizer",
+    name: "Sorting Visualizer",
+    description: "Animate Bubble, Selection, Insertion, and Quick Sort with speed control and comparison/swap counts.",
+    category: "engineering-lab",
+    subcategory: "Computer Science",
+    icon: "Activity",
+    keywords: ["sorting", "visualizer", "bubble sort", "quick sort", "dsa", "algorithms"],
+    howItWorks: [
+      "Choose a sorting algorithm, adjust animation speed, and press Play.",
+      "Orange bars highlight active comparisons and swaps while step counters update live.",
+    ],
+    related: ["cpu-scheduling-simulator", "logic-gate-simulator", "fourier-series-visualizer"],
+  },
+  {
+    slug: "cpu-scheduling-simulator",
+    name: "CPU Scheduling Simulator",
+    description: "Simulate FCFS, SJF, and Round Robin OS scheduling with Gantt chart, waiting time, and turnaround time.",
+    category: "engineering-lab",
+    subcategory: "Computer Science",
+    icon: "Cpu",
+    keywords: ["cpu scheduling", "fcfs", "sjf", "round robin", "gantt chart", "operating systems"],
+    howItWorks: [
+      "Enter process arrival and burst times, choose FCFS, SJF, or Round Robin, and set quantum if needed.",
+      "Inspect the interactive Gantt timeline and exact CT, TAT, and WT averages.",
+    ],
+    related: ["sorting-algorithm-visualizer", "kmap-boolean-solver", "logic-gate-simulator"],
+  },
+  {
+    slug: "beam-sfd-bmd-calculator",
+    name: "Beam SFD & BMD Calculator",
+    description: "Plot Shear Force and Bending Moment SVG diagrams for Simply Supported and Cantilever beams.",
+    category: "engineering-lab",
+    subcategory: "Mechanical & Civil",
+    icon: "Activity",
+    keywords: ["beam", "sfd", "bmd", "shear force", "bending moment", "cantilever", "mechanical"],
+    howItWorks: [
+      "Choose Simply Supported or Cantilever beam and slide span length, point load, and UDL.",
+      "View support reactions, peak moment |M_max|, and live SFD/BMD plots.",
+    ],
+    related: ["fourier-series-visualizer", "concrete-volume-calculator", "unit-converter"],
+  },
+  {
+    slug: "fourier-series-visualizer",
+    name: "Fourier Series Visualizer",
+    description: "Synthesize Square, Sawtooth, and Triangle waves from 1 to 25 harmonics in real time.",
+    category: "engineering-lab",
+    subcategory: "Signals & Systems",
+    icon: "Sigma",
+    keywords: ["fourier series", "signals", "harmonics", "square wave", "sawtooth", "gibbs"],
+    howItWorks: [
+      "Select Square, Sawtooth, or Triangle waveform and drag the Harmonics (N) slider.",
+      "Compare the Fourier partial sum against the ideal dashed waveform.",
+    ],
+    related: ["beam-sfd-bmd-calculator", "logic-gate-simulator", "sorting-algorithm-visualizer"],
   },
 ];
 

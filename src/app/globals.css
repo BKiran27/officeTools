@@ -147,3 +147,11 @@ body {
     color: #09090b !important;
   }
 }
+
+/* Compact density mode controlled by WorkspaceProvider */
+[data-density="compact"] main {
+  font-size: 0.9375rem;
+}
+[data-density="compact"] .tool-panel-pad {
+  padding: 0.875rem;
+}
