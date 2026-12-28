@@ -50,7 +50,7 @@ const PLAYBOOKS: Playbook[] = [
     summary: "Remove blanks & duplicates, spot differences between two workbooks, and generate formulas or SVG charts.",
     steps: [
       { slug: "excel-data-cleaner", why: "Trim spaces, drop blanks, remove duplicates & standardize case." },
-      { slug: "excel-comparison", why: "Diff two workbooks row-by-row and highlight modified cells." },
+      { slug: "excel-comparison-tool", why: "Diff two workbooks row-by-row and highlight modified cells." },
       { slug: "csv-data-visualizer", why: "Plot instant SVG bar/line/pie charts from clean data." },
       { slug: "excel-formula-generator", why: "Build XLOOKUP, SUMIFS, IF, or date formulas fast." },
     ],
@@ -131,11 +131,22 @@ export function AssistantClient() {
       }
     }
 
-    const words = q.split(/\s+/).filter((w) => w.length >= 3);
-    const tools = TOOLS.filter((t) => {
-      const hay = `${t.name} ${t.description} ${t.subcategory} ${t.keywords.join(" ")}`.toLowerCase();
-      return words.some((w) => hay.includes(w));
-    }).slice(0, 6);
+    const STOP_WORDS = new Set(["the", "and", "for", "with", "want", "that", "this", "from", "into", "your", "have", "make", "need", "some", "clean", "send", "plot", "turn", "add", "get", "how", "can"]);
+    const words = q
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+    const tools = words.length
+      ? TOOLS.map((t) => {
+          const hay = `${t.name} ${t.description} ${t.subcategory} ${t.keywords.join(" ")}`.toLowerCase();
+          const score = words.reduce((acc, w) => (hay.includes(w) ? acc + 1 : acc), 0);
+          return { t, score };
+        })
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6)
+          .map((x) => x.t)
+      : [];
 
     return { matchedPlaybook: best, keywordTools: tools };
   }, [prompt]);

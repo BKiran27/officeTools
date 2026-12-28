@@ -80,11 +80,11 @@ export const PRODUCT_STUDIOS: ProductStudio[] = [
     icon: "Table2",
     accentClass: "border-emerald-200/80 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300",
     categoryIds: ["data-spreadsheets"],
-    featuredSlugs: ["excel-data-cleaner", "excel-formula-generator", "excel-comparison", "excel-sheet-merger", "csv-data-visualizer", "pivot-table-helper"],
+    featuredSlugs: ["excel-data-cleaner", "excel-formula-generator", "excel-comparison-tool", "excel-sheet-merger", "csv-data-visualizer", "pivot-table-helper"],
     workflowTitle: "Clean & visualize spreadsheet",
     workflowSteps: [
       { label: "Clean rows", slug: "excel-data-cleaner" },
-      { label: "Compare diff", slug: "excel-comparison" },
+      { label: "Compare diff", slug: "excel-comparison-tool" },
       { label: "Visualize CSV", slug: "csv-data-visualizer" },
     ],
   },
