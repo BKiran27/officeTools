@@ -14,6 +14,8 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Compass,
+  Layers,
+  Wand2,
 } from "lucide-react";
 import { CategoryId, getCategoryById, getToolsByCategory } from "@/lib/tools-registry";
 import { ToolIcon } from "@/components/tool-icon";
@@ -46,6 +48,7 @@ export function AppSidebar() {
       label: "Home",
       items: [
         { href: "/", label: "Overview", icon: "Home", isLucide: Home },
+        { href: "/studios", label: "Product Studios", icon: "Layers", isLucide: Layers },
         { href: "/#discover", label: "Discover", icon: "Compass", isLucide: Compass },
         { href: "/guides", label: "Guides", icon: "BookOpen", isLucide: BookOpen },
       ],
@@ -56,6 +59,7 @@ export function AppSidebar() {
         { href: "/workspace", label: "My Workspace", icon: "LayoutDashboard", isLucide: LayoutDashboard },
         { href: "/smart-file", label: "Smart File Engine", icon: "Sparkles", isLucide: Sparkles },
         { href: "/workflows", label: "Saved Workflows", icon: "Workflow", isLucide: Workflow },
+        { href: "/assistant", label: "Task Assistant", icon: "Wand2", isLucide: Wand2 },
       ],
     },
     {

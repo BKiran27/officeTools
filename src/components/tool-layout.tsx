@@ -127,12 +127,12 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-nowrap">
           {/* Desktop Split-Pane Ratio Toggle */}
           <div
             role="group"
             aria-label="Workspace split ratio"
-            className="hidden items-center rounded-lg border border-zinc-200 bg-white p-0.5 lg:inline-flex dark:border-white/[0.08] dark:bg-zinc-900"
+            className="hidden shrink-0 items-center rounded-lg border border-zinc-200 bg-white p-0.5 lg:inline-flex dark:border-white/[0.08] dark:bg-zinc-900"
           >
             <button
               type="button"
@@ -140,7 +140,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
               title="50 / 50 balanced split"
               aria-pressed={splitMode === "balanced"}
               className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
                 splitMode === "balanced"
                   ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
                   : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -155,7 +155,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
               title="Focus output pane (40 / 60)"
               aria-pressed={splitMode === "wide-output"}
               className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
                 splitMode === "wide-output"
                   ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
                   : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
@@ -171,7 +171,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
             onClick={copyToolLink}
             aria-label="Copy tool URL"
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
+              "inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
               copiedLink
                 ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700/70 dark:bg-emerald-950/50 dark:text-emerald-300"
                 : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
@@ -186,7 +186,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
               type="button"
               onClick={() => window.print()}
               aria-label="Print result"
-              className="no-print inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
+              className="no-print inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Print</span>
@@ -198,7 +198,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
             onClick={() => toggleFavorite(tool.slug)}
             aria-pressed={fav}
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
+              "inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer",
               fav
                 ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-300"
                 : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/[0.08] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"

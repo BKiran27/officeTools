@@ -36,6 +36,7 @@ import {
   getToolsByCategory,
   matchToolsForFile,
 } from "@/lib/tools-registry";
+import { PRODUCT_STUDIOS } from "@/lib/studios";
 import { ToolCard } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { useToolPreferences } from "@/hooks/use-tool-preferences";
@@ -634,6 +635,61 @@ export function HomeClient() {
               </div>
             </div>
           </Link>
+        </div>
+      </section>
+
+      {/* =================================================================
+          02B. SIX PRODUCT STUDIOS
+          ================================================================= */}
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+              Six product studios
+            </h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              Focused workspaces organizing all {TOOLS.length} tools by real workflows.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/assistant"
+              className="hidden text-xs font-medium text-[var(--text-secondary)] hover:text-teal-700 sm:inline dark:hover:text-teal-400"
+            >
+              Task Assistant →
+            </Link>
+            <Link
+              href="/studios"
+              className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              View all studios <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {PRODUCT_STUDIOS.map((studio) => {
+            const count = studio.categoryIds.reduce((s, id) => s + getToolsByCategory(id).length, 0);
+            return (
+              <Link
+                key={studio.id}
+                href={`/studios#${studio.id}`}
+                className="bento-card group flex items-start gap-3.5 p-4"
+              >
+                <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border", studio.accentClass)}>
+                  <ToolIcon name={studio.icon} className="h-4.5 w-4.5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-teal-700 dark:group-hover:text-teal-400">
+                      {studio.name}
+                    </h3>
+                    <span className="shrink-0 font-mono text-[10px] text-[var(--text-muted)]">{count}</span>
+                  </div>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-[var(--text-secondary)]">{studio.tagline}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
